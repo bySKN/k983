@@ -13,18 +13,46 @@
   ],
   "templates": [
     {
-      "id": "t1",
-      "title": "Bear Hunt - 15m Warning",
-      "category": "Bear Hunt",
-      "pinned": true,
-      "text": "BEAR 2 @ 19:00 UTC (In 15 Min!)\n\n- Check Bear GC for updates\n- Switch gear to Bear setup NOW\n- STOP Terror rallies (5 min before & during Bear)\n- Send 1/1/98 joiner troops\n- Swap gear back after Bear"
+      "id": "t1797785705567",
+      "title": "BEAR 3 (2:45)",
+      "text": "Bear 3 at 3:00 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
+      "category": "Reminders",
+      "pinned": false
     },
     {
-      "id": "t2",
-      "title": "Bear Hunt - Start",
-      "category": "Bear Hunt",
-      "pinned": false,
-      "text": "BEAR HUNT IS LIVE NOW!\n\n1. Confirm gear is Bear setup\n2. Fill open rallies\n3. NO Terror rallies until event ends\n\nLet’s get max scores!"
+      "id": "t1797785689447",
+      "title": "Mystic Trail",
+      "text": "✨Mystic Trial✨\n\n🔥. Coliseum: [50-10-40]\n🔥. Forest of life: [50-15-35]\n🔥. Crystal cave:  [60-20-20]\n🔥. Knowledge nexus: [50-20-30]\n🔥. Molten fort: [60-15-25]\n🔥. Radiant spire: [50-15-35]",
+      "category": "Reminders",
+      "pinned": true
+    },
+    {
+      "id": "t1797785677012",
+      "title": "Golden Glaives",
+      "text": "Golden Glaives - Intel Missions\n\nSunday:\n• 00:00 - Finish & Claim\n• 08:00 - Finish only (Do NOT Claim)\n• 16:00 - Save / Do not Finish\n\nMonday:\n• 00:00 / 08:00 / 16:00 - Finish & Claim All!",
+      "category": "Reminders",
+      "pinned": false
+    },
+    {
+      "id": "t1797785665418",
+      "title": "Tri-Alliance and Swordland",
+      "text": "Upcoming Events\n\nSat: Tri-Alliance (L1: 19 UTC | L2: 12 UTC)\nSun: Swordland (L1: 19 UTC | L2: 12 UTC)\n\nPlease attend your assigned legion!",
+      "category": "Reminders",
+      "pinned": false
+    },
+    {
+      "id": "t1797785653030",
+      "title": "Gather RSS",
+      "text": "Start gathering resources today for tomorrows [EVENT] points!",
+      "category": "Reminders",
+      "pinned": false
+    },
+    {
+      "id": "t1797785641370",
+      "title": "Cesares Captains",
+      "text": "Cesares Captains\n- Rewards are based on participation, NOT damage dealt.\n- Dealing 0% damage is enough to receive rewards!\n- Only send 1 attack with 1 troop and no heroes.",
+      "category": "Reminders",
+      "pinned": false
     }
   ]
 }
