@@ -666,11 +666,8 @@ Watch out:
 <div class="status-bar" id="statusBar"></div>
 <div class="toast" id="toast"></div>
 
+<script src="auth.js"></script>
 <script>
-const PASSWORDS = {
-  "0000": "viewer",
-  "6666": "admin"
-};
 let role = "viewer";
 const MAX = 300;
 const REPO = "bySKN/k983";
@@ -701,16 +698,13 @@ async function sha256(str) {
 async function checkLogin() {
   const entered = $("pw").value;
   const isMobile = window.matchMedia("(max-width: 768px)").matches || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-  if (entered === "6666" && isMobile) {
+  const hash = await sha256(entered);
+  const matched = AUTH[hash];
+  if (matched === "admin" && isMobile) {
     $("loginError").textContent = "Admin not available on mobile";
     $("pw").value = "";
     $("pw").focus();
     return;
-  }
-  const hash = await sha256(entered);
-  let matched = null;
-  for (const [pw, r] of Object.entries(PASSWORDS)) {
-    if (hash === await sha256(pw)) { matched = r; break; }
   }
   if (matched) {
     role = matched;
@@ -806,7 +800,6 @@ function render() {
 }
 
 function setupDrag() {
-  // Categories
   const nav = $("tabs");
   let draggedCat = null;
   nav.querySelectorAll(".tab[draggable]").forEach(tab => {
@@ -828,7 +821,6 @@ function setupDrag() {
     };
   });
 
-  // Messages
   const feed = $("feed");
   let draggedMsg = null;
   feed.querySelectorAll(".post[draggable]").forEach(post => {
