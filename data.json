@@ -1,0 +1,19 @@
+{
+  "categories": ["Bear Hunt", "Vikings", "Reminders", "Strongest Governor", "Alliance", "KvK"],
+  "templates": [
+    {
+      "id": "t1",
+      "title": "Bear Hunt - 15m Warning",
+      "category": "Bear Hunt",
+      "pinned": true,
+      "text": "BEAR 2 @ 19:00 UTC (In 15 Min!)\n\n- Check Bear GC for updates\n- Switch gear to Bear setup NOW\n- STOP Terror rallies (5 min before & during Bear)\n- Send 1/1/98 joiner troops\n- Swap gear back after Bear"
+    },
+    {
+      "id": "t2",
+      "title": "Bear Hunt - Start",
+      "category": "Bear Hunt",
+      "pinned": false,
+      "text": "BEAR HUNT IS LIVE NOW!\n\n1. Confirm gear is Bear setup\n2. Fill open rallies\n3. NO Terror rallies until event ends\n\nLet\u2019s get max scores!"
+    }
+  ]
+}
