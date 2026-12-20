@@ -13,24 +13,24 @@
   ],
   "templates": [
     {
-      "id": "t1797786619967",
-      "title": "BEAR 2 (18:15)",
-      "text": "Bear 2 at 18:30 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
-      "category": "Bear Hunt",
+      "id": "t1797788571928",
+      "title": "AC Reminder",
+      "text": "Friendly reminder!\n\n• Please register or update your troops for Alliance Championship while the buffs are still active.\n\n• For the middle lane, please use a 60:40:0 formation.",
+      "category": "Alliance Championship",
       "pinned": false
     },
     {
-      "id": "t1797786612940",
-      "title": "BEAR 1 (12:15)",
-      "text": "Bear 1 at 12:30 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
-      "category": "Bear Hunt",
+      "id": "t1797788563556",
+      "title": "Vikings - 19 UTC",
+      "text": "Vikings - 19 UTC\n- Send out infantry and cavalry\n- HQ: Wave 10/20 (max. 95K)",
+      "category": "Vikings",
       "pinned": false
     },
     {
-      "id": "t1797785705567",
-      "title": "BEAR 3 (2:45)",
-      "text": "Bear 3 at 3:00 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
-      "category": "Bear Hunt",
+      "id": "t1797788553782",
+      "title": "Vikings - 12 UTC",
+      "text": "Vikings - 12 UTC\n- Send out infantry and cavalry\n- HQ: Wave 10/20 (max. 95K)",
+      "category": "Vikings",
       "pinned": false
     },
     {
@@ -44,6 +44,13 @@
       "id": "t1797785677012",
       "title": "Golden Glaives",
       "text": "Golden Glaives - Intel Missions\n\nSunday:\n• 00:00 - Finish & Claim\n• 08:00 - Finish only (Do NOT Claim)\n• 16:00 - Save / Do not Finish\n\nMonday:\n• 00:00 / 08:00 / 16:00 - Finish & Claim All!",
+      "category": "Reminders",
+      "pinned": false
+    },
+    {
+      "id": "t1797785641370",
+      "title": "Cesares Captains",
+      "text": "Cesares Captains\n- Rewards are based on participation, NOT damage dealt.\n- Dealing 0% damage is enough to receive rewards!\n- Only send 1 attack with 1 troop and no heroes.",
       "category": "Reminders",
       "pinned": false
     },
@@ -62,10 +69,24 @@
       "pinned": false
     },
     {
-      "id": "t1797785641370",
-      "title": "Cesares Captains",
-      "text": "Cesares Captains\n- Rewards are based on participation, NOT damage dealt.\n- Dealing 0% damage is enough to receive rewards!\n- Only send 1 attack with 1 troop and no heroes.",
-      "category": "Reminders",
+      "id": "t1797786619967",
+      "title": "BEAR 2 (18:15)",
+      "text": "Bear 2 at 18:30 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
+      "category": "Bear Hunt",
+      "pinned": false
+    },
+    {
+      "id": "t1797786612940",
+      "title": "BEAR 1 (12:15)",
+      "text": "Bear 1 at 12:30 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
+      "category": "Bear Hunt",
+      "pinned": false
+    },
+    {
+      "id": "t1797785705567",
+      "title": "BEAR 3 (2:45)",
+      "text": "Bear 3 at 3:00 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
+      "category": "Bear Hunt",
       "pinned": false
     }
   ]
