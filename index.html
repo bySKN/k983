@@ -6,15 +6,15 @@
 <title>K983</title>
 <style>
 :root {
-  --bg: #030407;
-  --surface: #0c0e14;
-  --card: #11141b;
-  --text: #f0f2f5;
-  --muted: #8a93a3;
-  --line: #1e222b;
-  --accent: #1558C9;
-  --accent-soft: rgba(21, 88, 201, 0.12);
-  --danger: #ef4444;
+  --bg: #121110;
+  --surface: #1a1816;
+  --card: #201e1c;
+  --text: #f5f2ee;
+  --muted: #a39e96;
+  --line: #2c2926;
+  --accent: #e07a3d;
+  --accent-soft: rgba(224, 122, 61, 0.14);
+  --danger: #e05d4f;
   --radius: 12px;
   --radius-sm: 8px;
 }
@@ -47,7 +47,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 }
 .login-box input:focus { border-color: var(--accent); }
 .login-box button {
-  width: 100%; padding: 14px; background: var(--accent); color: white;
+  width: 100%; padding: 14px; background: var(--accent); color: #1a1008;
   border-radius: var(--radius); font-weight: 600; font-size: .95rem;
 }
 .login-box button:hover { filter: brightness(1.08); }
@@ -66,12 +66,12 @@ input, textarea, select { font: inherit; color: var(--text); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 0 16px;
+  padding: 22px 0 18px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 .header h1 {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 650;
   letter-spacing: -0.02em;
 }
@@ -88,7 +88,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 .controls {
   display: flex;
   gap: 8px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   align-items: center;
 }
 .controls input[type="password"], .controls input[type="text"] {
@@ -111,7 +111,7 @@ input, textarea, select { font: inherit; color: var(--text); }
   display: flex;
   gap: 6px;
   overflow-x: auto;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
   padding-bottom: 4px;
 }
 .tab {
@@ -123,7 +123,7 @@ input, textarea, select { font: inherit; color: var(--text); }
   font-size: .85rem;
   white-space: nowrap;
 }
-.tab.on { background: var(--accent); color: white; }
+.tab.on { background: var(--accent); color: #1a1008; }
 .tab.add {
   background: transparent;
   border: 1px dashed var(--line);
@@ -168,7 +168,7 @@ input, textarea, select { font: inherit; color: var(--text); }
   border-radius: var(--radius-sm);
   font-weight: 600;
   background: var(--accent);
-  color: white;
+  color: #1a1008;
   font-size: .9rem;
 }
 .btn:hover { filter: brightness(1.08); }
@@ -186,8 +186,13 @@ input, textarea, select { font: inherit; color: var(--text); }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 14px 16px;
+  transition: border-color .15s, background .15s;
 }
-.post.pinned { border-left: 3px solid var(--accent); }
+.post:hover { border-color: #3a3632; }
+.post.pinned {
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg, var(--accent-soft), var(--card) 12px);
+}
 .post-header {
   display: flex;
   align-items: center;
@@ -211,8 +216,8 @@ input, textarea, select { font: inherit; color: var(--text); }
   color: var(--muted);
   background: var(--surface);
 }
-.act:hover { background: #1a1e28; color: var(--text); }
-.act.copy { background: var(--accent); color: white; }
+.act:hover { background: #2a2623; color: var(--text); }
+.act.copy { background: var(--accent); color: #1a1008; }
 .act.copy:hover { filter: brightness(1.1); }
 
 .empty { text-align: center; color: var(--muted); padding: 48px 20px; }
@@ -244,7 +249,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 .toast {
   position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-  background: #1a1e28; color: var(--text); padding: 10px 16px; border-radius: 8px;
+  background: #2a2623; color: var(--text); padding: 10px 16px; border-radius: 8px;
   opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 300;
   border: 1px solid var(--line); font-size: .9rem;
 }
