@@ -3,23 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>K983 Messages</title>
+<title>K983</title>
 <style>
 :root {
   --bg: #030407;
-  --card: #0a0c10;
-  --text: #e8eaed;
-  --muted: #8b929c;
-  --line: #1a1d24;
+  --surface: #0c0e14;
+  --card: #11141b;
+  --text: #f0f2f5;
+  --muted: #8a93a3;
+  --line: #1e222b;
   --accent: #1558C9;
-  --accent-h: #1a6ae0;
-  --soft: #12151c;
+  --accent-soft: rgba(21, 88, 201, 0.12);
   --danger: #ef4444;
-  --radius: 10px;
+  --radius: 12px;
+  --radius-sm: 8px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -33,128 +34,226 @@ input, textarea, select { font: inherit; color: var(--text); }
   display: flex; align-items: center; justify-content: center; z-index: 1000;
 }
 .login-box {
-  width: 100%; max-width: 320px; text-align: center; padding: 0 20px;
+  width: 100%; max-width: 340px; text-align: center; padding: 0 24px;
 }
 .login-box h1 {
-  font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 32px;
+  font-size: 1.75rem; font-weight: 650; letter-spacing: -0.03em; margin-bottom: 36px;
 }
 .login-box input {
-  width: 100%; padding: 16px; background: var(--card);
+  width: 100%; padding: 16px; background: var(--surface);
   border: 1px solid var(--line); border-radius: var(--radius);
-  font-size: 1.2rem; text-align: center; letter-spacing: 0.4em;
-  outline: none; margin-bottom: 12px;
+  font-size: 1.15rem; text-align: center; letter-spacing: 0.35em;
+  outline: none; margin-bottom: 14px;
 }
 .login-box input:focus { border-color: var(--accent); }
 .login-box button {
   width: 100%; padding: 14px; background: var(--accent); color: white;
   border-radius: var(--radius); font-weight: 600; font-size: .95rem;
 }
-.login-box button:hover { background: var(--accent-h); }
+.login-box button:hover { filter: brightness(1.08); }
 .login-error { color: var(--danger); font-size: .85rem; margin-top: 12px; min-height: 1.2em; }
 
 .app { display: none; }
 .app.visible { display: block; }
 
-.top {
-  background: var(--bg); border-bottom: 1px solid var(--line);
-  padding: 14px 20px; position: sticky; top: 0; z-index: 50;
-  display: flex; align-items: center; gap: 16px;
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
 }
-.top h1 { font-size: 1.1rem; font-weight: 600; }
-.search { flex: 1; max-width: 360px; position: relative; }
-.search input {
-  width: 100%; padding: 9px 14px 9px 36px; background: var(--card);
-  border: 1px solid var(--line); border-radius: 99px; outline: none;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
 }
-.search input:focus { border-color: var(--accent); }
-.search svg {
-  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-  color: var(--muted); width: 16px; height: 16px;
+.header h1 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.logout {
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 500;
+}
+.logout:hover { background: var(--surface); color: var(--text); }
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.controls input[type="password"], .controls input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  outline: none;
+  font-size: .9rem;
+}
+.controls input:focus { border-color: var(--accent); }
+.controls .btn {
+  flex: none;
+  white-space: nowrap;
 }
 
 .tabs {
-  display: flex; gap: 6px; padding: 10px 20px; overflow-x: auto;
-  background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 18px;
+  padding-bottom: 4px;
 }
 .tab {
-  padding: 6px 14px; border-radius: 99px; background: var(--soft);
-  color: var(--muted); font-weight: 500; font-size: .85rem; white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 500;
+  font-size: .85rem;
+  white-space: nowrap;
 }
 .tab.on { background: var(--accent); color: white; }
+.tab.add {
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+.tab.add:hover { border-color: var(--accent); color: var(--text); }
 
 .composer {
-  background: var(--card); border-bottom: 1px solid var(--line); padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
 }
 .composer input, .composer textarea {
-  width: 100%; padding: 10px 12px; background: var(--bg);
-  border: 1px solid var(--line); border-radius: var(--radius);
-  margin-bottom: 10px; outline: none;
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  outline: none;
 }
 .composer input:focus, .composer textarea:focus { border-color: var(--accent); }
-.composer textarea { min-height: 90px; resize: vertical; }
-.composer-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.composer textarea { min-height: 88px; resize: vertical; }
+.composer-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
 .composer-row select {
-  padding: 8px 12px; background: var(--bg); border: 1px solid var(--line);
-  border-radius: var(--radius); color: var(--text);
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--text);
 }
 
 .btn {
-  padding: 9px 16px; border-radius: var(--radius); font-weight: 600;
-  background: var(--accent); color: white; font-size: .9rem;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  background: var(--accent);
+  color: white;
+  font-size: .9rem;
 }
-.btn:hover { background: var(--accent-h); }
-.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
-.btn.ghost:hover { background: var(--soft); }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.btn.ghost:hover { background: var(--surface); }
 .btn:disabled { opacity: .45; cursor: default; }
-.btn.update { background: #1558C9; }
 
-.feed { padding: 16px 20px 48px; max-width: 760px; margin: 0 auto; }
+.feed { display: flex; flex-direction: column; gap: 10px; }
 .post {
-  background: var(--card); border-radius: var(--radius); padding: 14px 16px;
-  margin-bottom: 10px; border: 1px solid var(--line);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
 }
 .post.pinned { border-left: 3px solid var(--accent); }
-.post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
 .post-cat {
-  font-size: .75rem; color: var(--muted); background: var(--soft);
-  padding: 2px 8px; border-radius: 99px;
+  font-size: .75rem;
+  color: var(--muted);
+  background: var(--surface);
+  padding: 2px 9px;
+  border-radius: 99px;
 }
 .post-title { font-weight: 600; font-size: 1rem; flex: 1; }
-.post-text { white-space: pre-wrap; margin: 6px 0 10px; font-size: .95rem; }
+.post-text { white-space: pre-wrap; margin: 6px 0 12px; font-size: .95rem; color: var(--text); }
 .post-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .act {
-  padding: 5px 10px; border-radius: 6px; font-size: .8rem; color: var(--muted);
-  background: var(--soft);
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: .8rem;
+  color: var(--muted);
+  background: var(--surface);
 }
-.act:hover { background: #1a1d24; color: var(--text); }
+.act:hover { background: #1a1e28; color: var(--text); }
 .act.copy { background: var(--accent); color: white; }
-.act.copy:hover { background: var(--accent-h); }
+.act.copy:hover { filter: brightness(1.1); }
 
 .empty { text-align: center; color: var(--muted); padding: 48px 20px; }
 
 .modal {
-  position: fixed; inset: 0; background: rgba(0,0,0,.6);
+  position: fixed; inset: 0; background: rgba(0,0,0,.65);
   display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
 }
 .modal.on { display: flex; }
 .dlg {
-  background: var(--card); border-radius: 12px; padding: 20px; width: 100%;
-  max-width: 460px; max-height: 90vh; overflow: auto; border: 1px solid var(--line);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  width: 100%;
+  max-width: 420px;
 }
 .dlg h3 { margin-bottom: 14px; font-size: 1.05rem; }
-.dlg textarea, .dlg input {
-  width: 100%; padding: 10px; background: var(--bg); border: 1px solid var(--line);
-  border-radius: 8px; margin-bottom: 12px; color: var(--text);
+.dlg input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  outline: none;
 }
-.dlg textarea { min-height: 160px; }
+.dlg input:focus { border-color: var(--accent); }
 
 .toast {
   position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-  background: #1a1d24; color: var(--text); padding: 10px 16px; border-radius: 8px;
+  background: #1a1e28; color: var(--text); padding: 10px 16px; border-radius: 8px;
   opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 300;
   border: 1px solid var(--line); font-size: .9rem;
 }
 .toast.on { opacity: 1; }
+
+@media (max-width: 560px) {
+  .controls { flex-wrap: wrap; }
+  .controls input { width: 100%; }
+}
 </style>
 </head>
 <body>
@@ -169,57 +268,47 @@ input, textarea, select { font: inherit; color: var(--text); }
 </div>
 
 <div class="app" id="app">
-  <div class="top">
-    <h1>K983 Messages</h1>
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="search" id="search" placeholder="Search…">
+  <div class="wrap">
+    <header class="header">
+      <h1>K983</h1>
+      <div class="header-actions">
+        <button class="logout" id="logoutBtn">Log out</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input type="password" id="apiKey" placeholder="GitHub API key" autocomplete="off">
+      <button class="btn" id="updateBtn">Update</button>
     </div>
-    <button class="btn ghost" id="backupBtn">Backup</button>
-    <button class="btn update" id="updateBtn" title="Push current data to GitHub (requires token)">Update</button>
-  </div>
 
-  <div class="tabs" id="tabs"></div>
+    <div class="tabs" id="tabs"></div>
 
-  <div class="composer" id="composer" hidden>
-    <input id="title" placeholder="Title" maxlength="80">
-    <textarea id="text" placeholder="Message (max 300 characters)"></textarea>
-    <div class="composer-row">
-      <select id="cat"></select>
-      <span style="flex:1"></span>
-      <span id="counter" style="color:var(--muted);font-size:.8rem">0/300</span>
-      <button class="btn ghost" id="cancelBtn">Cancel</button>
-      <button class="btn" id="saveBtn" disabled>Save</button>
+    <div class="composer" id="composer" hidden>
+      <input id="title" placeholder="Title" maxlength="80">
+      <textarea id="text" placeholder="Message (max 300 characters)"></textarea>
+      <div class="composer-row">
+        <select id="cat"></select>
+        <span style="flex:1"></span>
+        <span id="counter" style="color:var(--muted);font-size:.8rem">0/300</span>
+        <button class="btn ghost" id="cancelBtn">Cancel</button>
+        <button class="btn" id="saveBtn" disabled>Save</button>
+      </div>
     </div>
-  </div>
 
-  <button class="btn" id="newBtn" style="margin:16px 20px">+ New message</button>
+    <button class="btn" id="newBtn" style="margin-bottom:16px">+ New message</button>
 
-  <div class="feed" id="feed"></div>
-</div>
-
-<div class="modal" id="backupModal">
-  <div class="dlg">
-    <h3>Backup</h3>
-    <textarea id="backupText" spellcheck="false"></textarea>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn" id="copyBackup">Copy</button>
-      <button class="btn ghost" id="importBackup">Import</button>
-      <button class="btn ghost" id="closeBackup">Close</button>
-    </div>
+    <div class="feed" id="feed"></div>
   </div>
 </div>
 
-<div class="modal" id="tokenModal">
+<div class="modal" id="catModal">
   <div class="dlg">
-    <h3>Update data.json</h3>
-    <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px">Paste your GitHub Personal Access Token (contents:write on bySKN/k983). It is only used for this request and not stored.</p>
-    <input type="password" id="tokenInput" placeholder="github_pat_..." autocomplete="off">
+    <h3>Add category</h3>
+    <input id="newCatName" placeholder="Category name" maxlength="40">
     <div style="display:flex;gap:8px">
-      <button class="btn" id="confirmUpdate">Push update</button>
-      <button class="btn ghost" id="cancelUpdate">Cancel</button>
+      <button class="btn" id="addCatConfirm">Add</button>
+      <button class="btn ghost" id="addCatCancel">Cancel</button>
     </div>
-    <div id="updateStatus" style="margin-top:10px;font-size:.85rem;color:var(--muted)"></div>
   </div>
 </div>
 
@@ -305,10 +394,8 @@ async function load() {
 function saveLocal() { localStorage.setItem("k983_data", JSON.stringify(S)); }
 
 function visible() {
-  const q = query.toLowerCase();
   return S.templates
-    .filter(t => (currentCat === "ALL" || t.category === currentCat) &&
-                 (!q || (t.title + " " + t.text).toLowerCase().includes(q)))
+    .filter(t => currentCat === "ALL" || t.category === currentCat)
     .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 }
 
@@ -316,14 +403,14 @@ function render() {
   const tabs = [["ALL", "All"], ...S.categories.map(c => [c, c])];
   $("tabs").innerHTML = tabs.map(([v, l]) =>
     `<button class="tab ${currentCat === v ? "on" : ""}" data-cat="${v}">${l}</button>`
-  ).join("");
+  ).join("") + `<button class="tab add" id="addCatBtn">+ Category</button>`;
 
   $("cat").innerHTML = S.categories.map(c => `<option>${c}</option>`).join("");
 
   const list = visible();
   $("feed").innerHTML = list.length
     ? list.map(t => postHTML(t)).join("")
-    : `<div class="empty">${query ? "No matches." : "No messages yet."}</div>`;
+    : `<div class="empty">No messages yet.</div>`;
 
   updateCounter();
 }
@@ -391,13 +478,12 @@ async function copyText(text) {
 }
 
 async function pushToGitHub(token) {
-  const status = $("updateStatus");
-  status.textContent = "Getting current file…";
+  toast("Updating…");
   try {
     const getRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${DATA_FILE}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
     });
-    if (!getRes.ok && getRes.status !== 404) throw new Error("Failed to read file: " + getRes.status);
+    if (!getRes.ok && getRes.status !== 404) throw new Error("Failed to read file");
     const current = getRes.status === 404 ? null : await getRes.json();
 
     const content = btoa(unescape(encodeURIComponent(JSON.stringify(S, null, 2))));
@@ -407,7 +493,6 @@ async function pushToGitHub(token) {
       ...(current && current.sha ? { sha: current.sha } : {})
     };
 
-    status.textContent = "Pushing update…";
     const putRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${DATA_FILE}`, {
       method: "PUT",
       headers: {
@@ -420,17 +505,19 @@ async function pushToGitHub(token) {
 
     if (!putRes.ok) {
       const err = await putRes.json().catch(() => ({}));
-      throw new Error(err.message || "Push failed: " + putRes.status);
+      throw new Error(err.message || "Push failed");
     }
 
-    status.textContent = "Success! Data is now shared.";
-    toast("Updated on GitHub");
-    setTimeout(() => $("tokenModal").classList.remove("on"), 1500);
+    toast("Updated");
   } catch (e) {
-    status.textContent = "Error: " + e.message;
-    toast("Update failed");
+    toast("Update failed: " + e.message);
   }
 }
+
+$("logoutBtn").onclick = () => {
+  sessionStorage.removeItem("k983_auth");
+  location.reload();
+};
 
 $("newBtn").onclick = () => openComposer();
 $("cancelBtn").onclick = closeComposer;
@@ -445,16 +532,39 @@ $("saveBtn").onclick = () => {
   } else {
     S.templates.unshift({ id: "t" + Date.now(), title, text, category, pinned: false });
   }
-  saveLocal(); closeComposer(); render(); toast("Saved locally");
+  saveLocal(); closeComposer(); render(); toast("Saved");
 };
 $("text").oninput = updateCounter;
 $("title").oninput = updateCounter;
-$("search").oninput = e => { query = e.target.value; render(); };
 
 $("tabs").onclick = e => {
+  if (e.target.id === "addCatBtn") {
+    $("newCatName").value = "";
+    $("catModal").classList.add("on");
+    $("newCatName").focus();
+    return;
+  }
   const btn = e.target.closest(".tab");
-  if (btn) { currentCat = btn.dataset.cat; render(); }
+  if (btn && btn.dataset.cat) {
+    currentCat = btn.dataset.cat;
+    render();
+  }
 };
+
+$("addCatConfirm").onclick = () => {
+  const name = $("newCatName").value.trim();
+  if (!name || S.categories.includes(name)) {
+    toast(name ? "Already exists" : "Enter a name");
+    return;
+  }
+  S.categories.push(name);
+  saveLocal();
+  $("catModal").classList.remove("on");
+  render();
+  toast("Category added");
+};
+$("addCatCancel").onclick = () => $("catModal").classList.remove("on");
+$("newCatName").onkeydown = e => { if (e.key === "Enter") $("addCatConfirm").click(); };
 
 $("feed").onclick = async e => {
   const btn = e.target.closest("[data-act]");
@@ -475,35 +585,9 @@ $("feed").onclick = async e => {
   }
 };
 
-$("backupBtn").onclick = () => {
-  $("backupText").value = JSON.stringify(S, null, 2);
-  $("backupModal").classList.add("on");
-};
-$("closeBackup").onclick = () => $("backupModal").classList.remove("on");
-$("copyBackup").onclick = () => {
-  navigator.clipboard.writeText($("backupText").value).then(() => toast("Backup copied"));
-};
-$("importBackup").onclick = () => {
-  try {
-    const data = JSON.parse($("backupText").value);
-    if (data.categories && data.templates) {
-      S = data; saveLocal(); render();
-      $("backupModal").classList.remove("on");
-      toast("Imported");
-    } else throw 0;
-  } catch { toast("Invalid backup"); }
-};
-
 $("updateBtn").onclick = () => {
-  $("tokenInput").value = "";
-  $("updateStatus").textContent = "";
-  $("tokenModal").classList.add("on");
-  $("tokenInput").focus();
-};
-$("cancelUpdate").onclick = () => $("tokenModal").classList.remove("on");
-$("confirmUpdate").onclick = () => {
-  const token = $("tokenInput").value.trim();
-  if (!token) return;
+  const token = $("apiKey").value.trim();
+  if (!token) { toast("Enter API key"); return; }
   pushToGitHub(token);
 };
 
