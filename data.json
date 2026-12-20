@@ -13,6 +13,118 @@
   ],
   "templates": [
     {
+      "id": "t1797789284462",
+      "title": "Alliance Mobilization F2P",
+      "text": "Alliance Mobilization\n- Gather Resources\n- Train Troops\n- Defeat Beasts and Terror\n- Use Gems\n- Earn Top-Up Points",
+      "category": "Alliance Mobilization",
+      "pinned": false
+    },
+    {
+      "id": "t1797789270571",
+      "title": "Strongest Governor - All Stages",
+      "text": "Strongest Governor - Stage X\n- Save RSS for KvK.\n- Only reach the maximum Target Points. Do not go overboard.",
+      "category": "Strongest Governor",
+      "pinned": false
+    },
+    {
+      "id": "t1797789260529",
+      "title": "Alliance Brawl: Day 1",
+      "text": "Alliance Brawl: Day 1\n- Offer Assistance\n- Escort & Raid Caravans\n- Gather Resources\n- Use Gems & Top-Up Points (optional)\n\nDo not forget: SAVE FOR KvK!",
+      "category": "Alliance Brawl",
+      "pinned": false
+    },
+    {
+      "id": "t1797789253758",
+      "title": "Alliance Brawl: Day 2",
+      "text": "Alliance Brawl: Day 2\n- Offer Assistance\n- Escort & Raid Caravans\n- Complete 1 Intel Mission\n- Use Gems & Top-Up Points (optional)\n\nDo not forget: SAVE FOR KvK!",
+      "category": "Alliance Brawl",
+      "pinned": false
+    },
+    {
+      "id": "t1797789247757",
+      "title": "Alliance Brawl: Day 3",
+      "text": "Alliance Brawl: Day 3\n- Offer Assistance\n- Escort & Raid Caravans\n- Gather Resources\n- Use Gems & Top-Up Points (optional)\n\nDo not forget: SAVE FOR KvK!",
+      "category": "Alliance Brawl",
+      "pinned": false
+    },
+    {
+      "id": "t1797789241597",
+      "title": "Alliance Brawl: Day 4",
+      "text": "Alliance Brawl: Day 4\n- Offer Assistance\n- Escort & Raid Caravans\n- Train Troops\n- Complete 1 Intel Mission\n- Use Gems & Top-Up Points (optional)\n\nDo not forget: SAVE FOR KvK!",
+      "category": "Alliance Brawl",
+      "pinned": false
+    },
+    {
+      "id": "t1797789233441",
+      "title": "Alliance Brawl: Day 5",
+      "text": "Alliance Brawl: Day 5\n- Offer Assistance\n- Escort & Raid Caravans\n- Defeat Lv. 26–30 Beasts or Rally a Terror\n- Use Gems & Top-Up Points (optional)\n\nDo not forget: SAVE FOR KvK!",
+      "category": "Alliance Brawl",
+      "pinned": false
+    },
+    {
+      "id": "t1797789224702",
+      "title": "Alliance Brawl: Day 6",
+      "text": "Alliance Brawl: Day 6\n- Offer Assistance\n- Escort & Raid Caravans\n- Defeat Lv. 26–30 Beasts or Rally a Terror\n- Use Gems & Top-Up Points (optional)\n\nDo not forget: SAVE FOR KvK!",
+      "category": "Alliance Brawl",
+      "pinned": false
+    },
+    {
+      "id": "t1797789211043",
+      "title": "All Out Rules (Flamedragon Tyrant)",
+      "text": "All Out Rules\n\nPlease don't attack any resource tiles or NAP city during this All Out event. We are gathering resources for the Flamedragon Tyrant boosts...",
+      "category": "All Out",
+      "pinned": false
+    },
+    {
+      "id": "t1797789196452",
+      "title": "KvK Prep: Day 1 - City Construction",
+      "text": "- Upgrade buildings with Truegold\n- Research tech with Truegold Dust\n- Use Speedups (Build, Research, Train, Skills)\n- Complete Intel Missions\n- Raise Governor Gear Charm score",
+      "category": "KvK",
+      "pinned": false
+    },
+    {
+      "id": "t1797789187437",
+      "title": "KvK Prep: Day 2 - Basic Skills Up",
+      "text": "KvK Prep: Day 2 - Basic Skills Up\n- Upgrade buildings / Research with Truegold\n- Use Speedups & Master Emblems/Manuscripts\n- Play Hero Roulette\n- Ascend Heroes (Shards)\n- Gather Resources (Bread, Wood, Stone, Iron)",
+      "category": "KvK",
+      "pinned": false
+    },
+    {
+      "id": "t1797789182135",
+      "title": "KvK Prep: Day 3 - Pet Training",
+      "text": "KvK Prep: Day 3 - Pet Training\n- Raise Pet Advancement & Refine Pets\n- Raise Governor Gear Charm score\n- Play Hero Roulette & Ascend Heroes\n- Complete Intel Missions\n- Use Master Emblems & Manuscripts",
+      "category": "KvK",
+      "pinned": false
+    },
+    {
+      "id": "t1797789170882",
+      "title": "KvK Prep: Day 4 - Hero Development",
+      "text": "KvK Prep: Day 4 - Hero Development\n- Raise Governor Gear Charm score\n- Use Forgehammers, Widgets & Mithril\n- Train Troops (T1-T11)\n- Gather Resources (Bread, Wood, Stone, Iron)",
+      "category": "KvK",
+      "pinned": false
+    },
+    {
+      "id": "t1797789165037",
+      "title": "KvK Prep: Day 5 - Power Boost",
+      "text": "KvK Prep: Day 5 - Power Boost\n- Refine Pets & Raise Pet Advancement\n- Use Mithril, Forgehammers & Widgets\n- Upgrade buildings / Research with Truegold\n- Use Speedups & Complete Intel Missions\n- Gather Resources",
+      "category": "KvK",
+      "pinned": false
+    },
+    {
+      "id": "t1797789138699",
+      "title": "Flamedragon Tyrant Battle Day",
+      "text": "Flamedragon Tyrant Battle Day\n\nNo Shield: Teleporting into Magma Sanctum drops your shield permanently.\n\n4 Aeries: Open every 30m; grant +50% Health, Def, Atk, or Lethality.\n\nPyrocrystals: Gather to let R4/R5 use top skills (instant healing, +30% rally cap).\n\nSafe Fights: Unlimited hospital capacity; no troop deaths at Palace/Aeries.\n\nWarning: Do NOT attack player cities — troops will die!",
+      "category": "Flamedragon Tyrant",
+      "pinned": false
+    },
+    {
+      "id": "t1797789146566",
+      "title": "Champions Eve",
+      "text": "Champions Eve starts tomorrow!\n- Gather RSS to reach point milestones & open Personal Chests.\n\n - Send all troops gathering to hit every milestone in time!",
+      "category": "Flamedragon Tyrant",
+      "pinned": false
+    },
+    {
       "id": "t1797788571928",
       "title": "AC Reminder",
       "text": "Friendly reminder!\n\n• Please register or update your troops for Alliance Championship while the buffs are still active.\n\n• For the middle lane, please use a 60:40:0 formation.",
