@@ -1,1 +1,513 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K983 Messages</title>
+<style>
+:root {
+  --bg: #030407;
+  --card: #0a0c10;
+  --text: #e8eaed;
+  --muted: #8b929c;
+  --line: #1a1d24;
+  --accent: #1558C9;
+  --accent-h: #1a6ae0;
+  --soft: #12151c;
+  --danger: #ef4444;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+button { cursor: pointer; font: inherit; border: none; background: none; }
+input, textarea, select { font: inherit; color: var(--text); }
+
+.login-screen {
+  position: fixed; inset: 0; background: var(--bg);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.login-box {
+  width: 100%; max-width: 320px; text-align: center; padding: 0 20px;
+}
+.login-box h1 {
+  font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 32px;
+}
+.login-box input {
+  width: 100%; padding: 16px; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  font-size: 1.2rem; text-align: center; letter-spacing: 0.4em;
+  outline: none; margin-bottom: 12px;
+}
+.login-box input:focus { border-color: var(--accent); }
+.login-box button {
+  width: 100%; padding: 14px; background: var(--accent); color: white;
+  border-radius: var(--radius); font-weight: 600; font-size: .95rem;
+}
+.login-box button:hover { background: var(--accent-h); }
+.login-error { color: var(--danger); font-size: .85rem; margin-top: 12px; min-height: 1.2em; }
+
+.app { display: none; }
+.app.visible { display: block; }
+
+.top {
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  padding: 14px 20px; position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 16px;
+}
+.top h1 { font-size: 1.1rem; font-weight: 600; }
+.search { flex: 1; max-width: 360px; position: relative; }
+.search input {
+  width: 100%; padding: 9px 14px 9px 36px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 99px; outline: none;
+}
+.search input:focus { border-color: var(--accent); }
+.search svg {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); width: 16px; height: 16px;
+}
+
+.tabs {
+  display: flex; gap: 6px; padding: 10px 20px; overflow-x: auto;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.tab {
+  padding: 6px 14px; border-radius: 99px; background: var(--soft);
+  color: var(--muted); font-weight: 500; font-size: .85rem; white-space: nowrap;
+}
+.tab.on { background: var(--accent); color: white; }
+
+.composer {
+  background: var(--card); border-bottom: 1px solid var(--line); padding: 16px 20px;
+}
+.composer input, .composer textarea {
+  width: 100%; padding: 10px 12px; background: var(--bg);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  margin-bottom: 10px; outline: none;
+}
+.composer input:focus, .composer textarea:focus { border-color: var(--accent); }
+.composer textarea { min-height: 90px; resize: vertical; }
+.composer-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.composer-row select {
+  padding: 8px 12px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius); color: var(--text);
+}
+
+.btn {
+  padding: 9px 16px; border-radius: var(--radius); font-weight: 600;
+  background: var(--accent); color: white; font-size: .9rem;
+}
+.btn:hover { background: var(--accent-h); }
+.btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.btn.ghost:hover { background: var(--soft); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.update { background: #1558C9; }
+
+.feed { padding: 16px 20px 48px; max-width: 760px; margin: 0 auto; }
+.post {
+  background: var(--card); border-radius: var(--radius); padding: 14px 16px;
+  margin-bottom: 10px; border: 1px solid var(--line);
+}
+.post.pinned { border-left: 3px solid var(--accent); }
+.post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.post-cat {
+  font-size: .75rem; color: var(--muted); background: var(--soft);
+  padding: 2px 8px; border-radius: 99px;
+}
+.post-title { font-weight: 600; font-size: 1rem; flex: 1; }
+.post-text { white-space: pre-wrap; margin: 6px 0 10px; font-size: .95rem; }
+.post-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.act {
+  padding: 5px 10px; border-radius: 6px; font-size: .8rem; color: var(--muted);
+  background: var(--soft);
+}
+.act:hover { background: #1a1d24; color: var(--text); }
+.act.copy { background: var(--accent); color: white; }
+.act.copy:hover { background: var(--accent-h); }
+
+.empty { text-align: center; color: var(--muted); padding: 48px 20px; }
+
+.modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,.6);
+  display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
+}
+.modal.on { display: flex; }
+.dlg {
+  background: var(--card); border-radius: 12px; padding: 20px; width: 100%;
+  max-width: 460px; max-height: 90vh; overflow: auto; border: 1px solid var(--line);
+}
+.dlg h3 { margin-bottom: 14px; font-size: 1.05rem; }
+.dlg textarea, .dlg input {
+  width: 100%; padding: 10px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; margin-bottom: 12px; color: var(--text);
+}
+.dlg textarea { min-height: 160px; }
+
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: #1a1d24; color: var(--text); padding: 10px 16px; border-radius: 8px;
+  opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 300;
+  border: 1px solid var(--line); font-size: .9rem;
+}
+.toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="login-screen" id="login">
+  <div class="login-box">
+    <h1>K983</h1>
+    <input type="password" id="pw" placeholder="••••" autocomplete="off" autofocus>
+    <button id="loginBtn">Enter</button>
+    <div class="login-error" id="loginError"></div>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <div class="top">
+    <h1>K983 Messages</h1>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="search" placeholder="Search…">
+    </div>
+    <button class="btn ghost" id="backupBtn">Backup</button>
+    <button class="btn update" id="updateBtn" title="Push current data to GitHub (requires token)">Update</button>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="composer" id="composer" hidden>
+    <input id="title" placeholder="Title" maxlength="80">
+    <textarea id="text" placeholder="Message (max 300 characters)"></textarea>
+    <div class="composer-row">
+      <select id="cat"></select>
+      <span style="flex:1"></span>
+      <span id="counter" style="color:var(--muted);font-size:.8rem">0/300</span>
+      <button class="btn ghost" id="cancelBtn">Cancel</button>
+      <button class="btn" id="saveBtn" disabled>Save</button>
+    </div>
+  </div>
+
+  <button class="btn" id="newBtn" style="margin:16px 20px">+ New message</button>
+
+  <div class="feed" id="feed"></div>
+</div>
+
+<div class="modal" id="backupModal">
+  <div class="dlg">
+    <h3>Backup</h3>
+    <textarea id="backupText" spellcheck="false"></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="copyBackup">Copy</button>
+      <button class="btn ghost" id="importBackup">Import</button>
+      <button class="btn ghost" id="closeBackup">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="tokenModal">
+  <div class="dlg">
+    <h3>Update data.json</h3>
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px">Paste your GitHub Personal Access Token (contents:write on bySKN/k983). It is only used for this request and not stored.</p>
+    <input type="password" id="tokenInput" placeholder="github_pat_..." autocomplete="off">
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="confirmUpdate">Push update</button>
+      <button class="btn ghost" id="cancelUpdate">Cancel</button>
+    </div>
+    <div id="updateStatus" style="margin-top:10px;font-size:.85rem;color:var(--muted)"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PASSWORD = "0000";
+const MAX = 300;
+const REPO = "bySKN/k983";
+const DATA_FILE = "data.json";
+
+const DEFAULTS = {
+  categories: ["Bear Hunt", "Vikings", "Reminders", "Strongest Governor", "Alliance", "KvK"],
+  templates: [
+    { id: "t1", title: "Bear Hunt - 15m Warning", category: "Bear Hunt", pinned: true,
+      text: "BEAR 2 @ 19:00 UTC (In 15 Min!)\n\n- Check Bear GC for updates\n- Switch gear to Bear setup NOW\n- STOP Terror rallies (5 min before & during Bear)\n- Send 1/1/98 joiner troops\n- Swap gear back after Bear" },
+    { id: "t2", title: "Bear Hunt - Start", category: "Bear Hunt",
+      text: "BEAR HUNT IS LIVE NOW!\n\n1. Confirm gear is Bear setup\n2. Fill open rallies\n3. NO Terror rallies until event ends\n\nLet’s get max scores!" }
+  ]
+};
+
+let S = { categories: [], templates: [] };
+let currentCat = "ALL";
+let query = "";
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+async function sha256(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function checkLogin() {
+  const entered = $("pw").value;
+  const hash = await sha256(entered);
+  const expected = await sha256(PASSWORD);
+  if (hash === expected) {
+    sessionStorage.setItem("k983_auth", "1");
+    showApp();
+  } else {
+    $("loginError").textContent = "Incorrect password";
+    $("pw").value = "";
+    $("pw").focus();
+  }
+}
+
+function showApp() {
+  $("login").style.display = "none";
+  $("app").classList.add("visible");
+  load().then(render);
+}
+
+function initAuth() {
+  if (sessionStorage.getItem("k983_auth") === "1") showApp();
+  else {
+    $("loginBtn").onclick = checkLogin;
+    $("pw").onkeydown = e => { if (e.key === "Enter") checkLogin(); };
+  }
+}
+
+async function load() {
+  try {
+    const res = await fetch(DATA_FILE + "?t=" + Date.now());
+    if (res.ok) {
+      const data = await res.json();
+      if (data.categories && data.templates) {
+        S = data;
+        return;
+      }
+    }
+  } catch (e) {}
+  try {
+    const raw = localStorage.getItem("k983_data");
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (data.categories && data.templates) { S = data; return; }
+    }
+  } catch {}
+  S = structuredClone(DEFAULTS);
+}
+
+function saveLocal() { localStorage.setItem("k983_data", JSON.stringify(S)); }
+
+function visible() {
+  const q = query.toLowerCase();
+  return S.templates
+    .filter(t => (currentCat === "ALL" || t.category === currentCat) &&
+                 (!q || (t.title + " " + t.text).toLowerCase().includes(q)))
+    .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+}
+
+function render() {
+  const tabs = [["ALL", "All"], ...S.categories.map(c => [c, c])];
+  $("tabs").innerHTML = tabs.map(([v, l]) =>
+    `<button class="tab ${currentCat === v ? "on" : ""}" data-cat="${v}">${l}</button>`
+  ).join("");
+
+  $("cat").innerHTML = S.categories.map(c => `<option>${c}</option>`).join("");
+
+  const list = visible();
+  $("feed").innerHTML = list.length
+    ? list.map(t => postHTML(t)).join("")
+    : `<div class="empty">${query ? "No matches." : "No messages yet."}</div>`;
+
+  updateCounter();
+}
+
+function postHTML(t) {
+  return `
+  <div class="post ${t.pinned ? "pinned" : ""}" data-id="${t.id}">
+    <div class="post-header">
+      <span class="post-cat">${t.category}</span>
+      <span class="post-title">${esc(t.title)}</span>
+    </div>
+    <div class="post-text">${esc(t.text)}</div>
+    <div class="post-actions">
+      <button class="act copy" data-act="copy">Copy</button>
+      <button class="act" data-act="pin">${t.pinned ? "Unpin" : "Pin"}</button>
+      <button class="act" data-act="edit">Edit</button>
+      <button class="act" data-act="del">Delete</button>
+    </div>
+  </div>`;
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function updateCounter() {
+  const n = $("text").value.length;
+  $("counter").textContent = n + "/300";
+  $("counter").style.color = n > MAX ? "var(--danger)" : "var(--muted)";
+  $("saveBtn").disabled = !$("title").value.trim() || !$("text").value.trim();
+}
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  setTimeout(() => t.classList.remove("on"), 2000);
+}
+
+function openComposer(edit = null) {
+  editingId = edit ? edit.id : null;
+  $("title").value = edit ? edit.title : "";
+  $("text").value = edit ? edit.text : "";
+  $("cat").value = edit ? edit.category : S.categories[0];
+  $("composer").hidden = false;
+  $("newBtn").style.display = "none";
+  updateCounter();
+  $("title").focus();
+}
+
+function closeComposer() {
+  $("composer").hidden = true;
+  $("newBtn").style.display = "";
+  editingId = null;
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  toast("Copied");
+}
+
+async function pushToGitHub(token) {
+  const status = $("updateStatus");
+  status.textContent = "Getting current file…";
+  try {
+    const getRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${DATA_FILE}`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+    });
+    if (!getRes.ok && getRes.status !== 404) throw new Error("Failed to read file: " + getRes.status);
+    const current = getRes.status === 404 ? null : await getRes.json();
+
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(S, null, 2))));
+    const body = {
+      message: "Update messages data",
+      content,
+      ...(current && current.sha ? { sha: current.sha } : {})
+    };
+
+    status.textContent = "Pushing update…";
+    const putRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${DATA_FILE}`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    });
+
+    if (!putRes.ok) {
+      const err = await putRes.json().catch(() => ({}));
+      throw new Error(err.message || "Push failed: " + putRes.status);
+    }
+
+    status.textContent = "Success! Data is now shared.";
+    toast("Updated on GitHub");
+    setTimeout(() => $("tokenModal").classList.remove("on"), 1500);
+  } catch (e) {
+    status.textContent = "Error: " + e.message;
+    toast("Update failed");
+  }
+}
+
+$("newBtn").onclick = () => openComposer();
+$("cancelBtn").onclick = closeComposer;
+$("saveBtn").onclick = () => {
+  const title = $("title").value.trim();
+  const text = $("text").value.trim();
+  const category = $("cat").value;
+  if (!title || !text) return;
+  if (editingId) {
+    const t = S.templates.find(x => x.id === editingId);
+    if (t) Object.assign(t, { title, text, category });
+  } else {
+    S.templates.unshift({ id: "t" + Date.now(), title, text, category, pinned: false });
+  }
+  saveLocal(); closeComposer(); render(); toast("Saved locally");
+};
+$("text").oninput = updateCounter;
+$("title").oninput = updateCounter;
+$("search").oninput = e => { query = e.target.value; render(); };
+
+$("tabs").onclick = e => {
+  const btn = e.target.closest(".tab");
+  if (btn) { currentCat = btn.dataset.cat; render(); }
+};
+
+$("feed").onclick = async e => {
+  const btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  const post = btn.closest(".post");
+  const id = post.dataset.id;
+  const t = S.templates.find(x => x.id === id);
+  if (!t) return;
+  const act = btn.dataset.act;
+  if (act === "copy") copyText(t.text);
+  else if (act === "pin") { t.pinned = !t.pinned; saveLocal(); render(); }
+  else if (act === "edit") openComposer(t);
+  else if (act === "del") {
+    if (confirm("Delete this message?")) {
+      S.templates = S.templates.filter(x => x.id !== id);
+      saveLocal(); render(); toast("Deleted");
+    }
+  }
+};
+
+$("backupBtn").onclick = () => {
+  $("backupText").value = JSON.stringify(S, null, 2);
+  $("backupModal").classList.add("on");
+};
+$("closeBackup").onclick = () => $("backupModal").classList.remove("on");
+$("copyBackup").onclick = () => {
+  navigator.clipboard.writeText($("backupText").value).then(() => toast("Backup copied"));
+};
+$("importBackup").onclick = () => {
+  try {
+    const data = JSON.parse($("backupText").value);
+    if (data.categories && data.templates) {
+      S = data; saveLocal(); render();
+      $("backupModal").classList.remove("on");
+      toast("Imported");
+    } else throw 0;
+  } catch { toast("Invalid backup"); }
+};
+
+$("updateBtn").onclick = () => {
+  $("tokenInput").value = "";
+  $("updateStatus").textContent = "";
+  $("tokenModal").classList.add("on");
+  $("tokenInput").focus();
+};
+$("cancelUpdate").onclick = () => $("tokenModal").classList.remove("on");
+$("confirmUpdate").onclick = () => {
+  const token = $("tokenInput").value.trim();
+  if (!token) return;
+  pushToGitHub(token);
+};
+
+initAuth();
+</script>
+</body>
+</html>
