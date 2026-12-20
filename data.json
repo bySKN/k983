@@ -1,5 +1,14 @@
 {
-  "categories": ["Bear Hunt", "Vikings", "Reminders", "Strongest Governor", "Alliance", "KvK"],
+  "categories": [
+    "Reminders",
+    "Bear Hunt",
+    "Vikings",
+    "Alliance Championship",
+    "KvK",
+    "All Out",
+    "Strongest Governor",
+    "Alliance Brawl"
+  ],
   "templates": [
     {
       "id": "t1",
@@ -13,7 +22,7 @@
       "title": "Bear Hunt - Start",
       "category": "Bear Hunt",
       "pinned": false,
-      "text": "BEAR HUNT IS LIVE NOW!\n\n1. Confirm gear is Bear setup\n2. Fill open rallies\n3. NO Terror rallies until event ends\n\nLet\u2019s get max scores!"
+      "text": "BEAR HUNT IS LIVE NOW!\n\n1. Confirm gear is Bear setup\n2. Fill open rallies\n3. NO Terror rallies until event ends\n\nLet’s get max scores!"
     }
   ]
 }
