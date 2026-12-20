@@ -6,15 +6,15 @@
 <title>K983</title>
 <style>
 :root {
-  --bg: #0e0d0c;
-  --surface: #161412;
-  --card: #1c1a18;
-  --text: #f4f1ed;
-  --muted: #9c958c;
-  --line: #2a2623;
-  --accent: #d4a373;
-  --accent-text: #1a120c;
-  --danger: #e07060;
+  --bg: #1c2330;
+  --surface: #242c3c;
+  --card: #2a3344;
+  --text: #e7edf5;
+  --muted: #8e9aab;
+  --line: #343e50;
+  --accent: #8fbfa8;
+  --accent-text: #121815;
+  --danger: #e07a64;
   --radius: 10px;
   --radius-sm: 6px;
 }
@@ -64,45 +64,46 @@ input, textarea, select { font: inherit; color: var(--text); }
 .wrap {
   max-width: 720px;
   margin: 0 auto;
-  padding: 0 24px 72px;
+  padding: 0 20px 100px;
 }
 
 .header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 20px 0 16px;
+  gap: 10px;
+  padding: 14px 0 12px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
-.header h1 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  flex: none;
-}
-.header-controls {
-  flex: 1;
+.header-left {
   display: flex;
   gap: 6px;
   align-items: center;
-  min-width: 0;
-}
-.header-controls input {
   flex: 1;
   min-width: 0;
-  padding: 7px 10px;
+}
+.header-left input {
+  width: 110px;
+  max-width: 100%;
+  padding: 6px 8px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   outline: none;
-  font-size: .8rem;
+  font-size: .75rem;
 }
-.header-controls input:focus { border-color: var(--accent); }
-.header-controls .btn {
+.header-left input:focus { border-color: var(--accent); }
+.header-left .btn {
+  padding: 6px 10px;
+  font-size: .75rem;
   flex: none;
-  padding: 7px 12px;
-  font-size: .8rem;
+}
+.header h1 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
+  flex: none;
 }
 .logout {
   flex: none;
@@ -111,32 +112,9 @@ input, textarea, select { font: inherit; color: var(--text); }
   color: var(--muted);
   font-size: .8rem;
   font-weight: 500;
+  margin-left: auto;
 }
 .logout:hover { background: var(--surface); color: var(--text); }
-
-.tabs {
-  display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  margin-bottom: 16px;
-  padding-bottom: 2px;
-}
-.tab {
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: var(--surface);
-  color: var(--muted);
-  font-weight: 500;
-  font-size: .8rem;
-  white-space: nowrap;
-}
-.tab.on { background: var(--accent); color: var(--accent-text); }
-.tab.add {
-  background: transparent;
-  border: 1px dashed var(--line);
-  color: var(--muted);
-}
-.tab.add:hover { border-color: var(--accent); color: var(--text); }
 
 .composer {
   background: var(--card);
@@ -197,10 +175,8 @@ input, textarea, select { font: inherit; color: var(--text); }
   padding: 12px 14px;
   transition: border-color .12s;
 }
-.post:hover { border-color: #3a3530; }
-.post.pinned {
-  border-left: 2px solid var(--accent);
-}
+.post:hover { border-color: #3f4a5e; }
+.post.pinned { border-left: 2px solid var(--accent); }
 .post-header {
   display: flex;
   align-items: center;
@@ -224,11 +200,44 @@ input, textarea, select { font: inherit; color: var(--text); }
   color: var(--muted);
   background: var(--surface);
 }
-.act:hover { background: #2e2a26; color: var(--text); }
+.act:hover { background: #323b4e; color: var(--text); }
 .act.copy { background: var(--accent); color: var(--accent-text); }
 .act.copy:hover { filter: brightness(1.08); }
 
 .empty { text-align: center; color: var(--muted); padding: 40px 16px; font-size: .9rem; }
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 10px 16px 14px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.bottom-nav::-webkit-scrollbar { display: none; }
+.bottom-nav .tab {
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 500;
+  font-size: .8rem;
+  white-space: nowrap;
+  flex: none;
+}
+.bottom-nav .tab.on { background: var(--accent); color: var(--accent-text); }
+.bottom-nav .tab.add {
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+.bottom-nav .tab.add:hover { border-color: var(--accent); color: var(--text); }
 
 .modal {
   position: fixed; inset: 0; background: rgba(0,0,0,.7);
@@ -259,17 +268,12 @@ input, textarea, select { font: inherit; color: var(--text); }
 .dlg .btn-row .btn { flex: 1; }
 
 .toast {
-  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-  background: #2a2623; color: var(--text); padding: 8px 14px; border-radius: 6px;
+  position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
+  background: #2a3344; color: var(--text); padding: 8px 14px; border-radius: 6px;
   opacity: 0; transition: opacity .18s; pointer-events: none; z-index: 300;
   border: 1px solid var(--line); font-size: .85rem;
 }
 .toast.on { opacity: 1; }
-
-@media (max-width: 600px) {
-  .header { flex-wrap: wrap; }
-  .header-controls { order: 3; width: 100%; margin-top: 6px; }
-}
 </style>
 </head>
 <body>
@@ -288,15 +292,13 @@ input, textarea, select { font: inherit; color: var(--text); }
 <div class="app" id="app">
   <div class="wrap">
     <header class="header">
-      <h1>K983</h1>
-      <div class="header-controls">
+      <div class="header-left">
         <input type="password" id="apiKey" placeholder="Key" autocomplete="off">
         <button class="btn" id="updateBtn">Update</button>
       </div>
+      <h1>K983</h1>
       <button class="logout" id="logoutBtn">Logout</button>
     </header>
-
-    <div class="tabs" id="tabs"></div>
 
     <div class="composer" id="composer" hidden>
       <input id="title" placeholder="Title" maxlength="80">
@@ -315,6 +317,8 @@ input, textarea, select { font: inherit; color: var(--text); }
     <div class="feed" id="feed"></div>
   </div>
 </div>
+
+<div class="bottom-nav" id="tabs"></div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -418,7 +422,7 @@ function render() {
   const tabs = [["ALL", "All"], ...S.categories.map(c => [c, c])];
   $("tabs").innerHTML = tabs.map(([v, l]) =>
     `<button class="tab ${currentCat === v ? "on" : ""}" data-cat="${v}">${l}</button>`
-  ).join("") + `<button class="tab add" id="addCatBtn">+ Category</button>`;
+  ).join("") + `<button class="tab add" id="addCatBtn">+</button>`;
 
   $("cat").innerHTML = S.categories.map(c => `<option>${c}</option>`).join("");
 
