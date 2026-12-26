@@ -544,9 +544,10 @@ input, textarea, select { font: inherit; color: var(--text); }
 <div class="login-screen" id="login">
   <div class="login-box">
     <h1>K983</h1>
-    <form id="loginForm" method="post" action="#" autocomplete="on">
-      <label for="username" style="position:absolute;left:-9999px">Username</label>
-      <input type="text" id="username" name="username" autocomplete="username" value="k983" style="width:1px;height:1px;opacity:0;position:absolute" tabindex="-1">
+    <form id="loginForm" method="post" action="/k983/" autocomplete="on">
+      <div style="margin-bottom:8px">
+        <input type="text" id="username" name="username" autocomplete="username" value="k983" placeholder="Username" style="width:100%;padding:9px 11px;background:#0a0c10;border:1px solid #252a34;border-radius:8px;color:#f0f2f5;font-size:.9rem" readonly>
+      </div>
       <div class="login-row">
         <input type="password" id="pw" name="password" placeholder="Password" autocomplete="current-password" required autofocus>
         <button type="submit" id="loginBtn">Enter</button>
