@@ -547,7 +547,6 @@ input, textarea, select { font: inherit; color: var(--text); }
       <button id="loginBtn">Enter</button>
     </div>
     <div class="login-error" id="loginError"></div>
-    <div style="margin-top:20px;font-size:.85rem;color:#888;font-weight:500" id="versionStamp">v2026.12.26-1837</div>
   </div>
 </div>
 
@@ -570,7 +569,6 @@ input, textarea, select { font: inherit; color: var(--text); }
     </div>
     <h1>K983</h1>
     <div class="header-right">
-      <span style="font-size:.75rem;color:#888;margin-right:8px;font-weight:500">v2026.12.26-1837</span>
       <button class="logout" id="logoutBtn">Logout</button>
     </div>
   </header>
@@ -599,6 +597,8 @@ input, textarea, select { font: inherit; color: var(--text); }
 </div>
 
 <div class="bottom-nav" id="tabs"></div>
+
+<div style="position:fixed;bottom:70px;right:16px;font-size:.75rem;color:#888;font-weight:500;z-index:50">v2026.12.26-1843</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -1036,6 +1036,7 @@ $("updateBtn").onclick = () => {
 document.addEventListener("click", e => {
   if (!e.target.closest("#viewerControls")) $("vaultList").classList.remove("on");
 });
+$("vaultBtn").onclick = () => $("vaultList").classList.toggle("on");
 initAuth();
 </script>
 </body>
