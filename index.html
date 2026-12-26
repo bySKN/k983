@@ -544,10 +544,11 @@ input, textarea, select { font: inherit; color: var(--text); }
 <div class="login-screen" id="login">
   <div class="login-box">
     <h1>K983</h1>
-    <form id="loginForm" autocomplete="on">
-      <input type="text" name="username" autocomplete="username" style="position:absolute;left:-9999px;width:1px;height:1px" tabindex="-1" aria-hidden="true">
+    <form id="loginForm" method="post" action="#" autocomplete="on">
+      <label for="username" style="position:absolute;left:-9999px">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" value="k983" style="width:1px;height:1px;opacity:0;position:absolute" tabindex="-1">
       <div class="login-row">
-        <input type="password" id="pw" name="password" placeholder="Password" autocomplete="current-password" autofocus>
+        <input type="password" id="pw" name="password" placeholder="Password" autocomplete="current-password" required autofocus>
         <button type="submit" id="loginBtn">Enter</button>
       </div>
     </form>
@@ -603,7 +604,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#555;font-weight:500;z-index:60;pointer-events:none">8:37 PM ba0921f</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">8:40 PM 431241e</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
