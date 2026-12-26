@@ -604,7 +604,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">8:40 PM 431241e</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">80a628f</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -693,6 +693,7 @@ function initAuth() {
     showApp();
   } else {
     $("loginForm").onsubmit = e => { e.preventDefault(); checkLogin(); };
+    $("loginBtn").onclick = e => { e.preventDefault(); checkLogin(); };
     $("pw").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); checkLogin(); } };
   }
   const savedKey = localStorage.getItem("k983_api_key");
