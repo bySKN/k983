@@ -544,10 +544,13 @@ input, textarea, select { font: inherit; color: var(--text); }
 <div class="login-screen" id="login">
   <div class="login-box">
     <h1>K983</h1>
-    <div class="login-row">
-      <input type="password" id="pw" placeholder="Password" autocomplete="off" autofocus>
-      <button id="loginBtn">Enter</button>
-    </div>
+    <form id="loginForm" autocomplete="on">
+      <input type="text" name="username" autocomplete="username" style="position:absolute;left:-9999px;width:1px;height:1px" tabindex="-1" aria-hidden="true">
+      <div class="login-row">
+        <input type="password" id="pw" name="password" placeholder="Password" autocomplete="current-password" autofocus>
+        <button type="submit" id="loginBtn">Enter</button>
+      </div>
+    </form>
     <div class="login-error" id="loginError"></div>
   </div>
 </div>
@@ -600,7 +603,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#555;font-weight:500;z-index:60;pointer-events:none">2:53 PM c4e1c4d</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#555;font-weight:500;z-index:60;pointer-events:none">8:37 PM ba0921f</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -688,8 +691,8 @@ function initAuth() {
     if (isMobile && role === "admin") role = "viewer";
     showApp();
   } else {
-    $("loginBtn").onclick = checkLogin;
-    $("pw").onkeydown = e => { if (e.key === "Enter") checkLogin(); };
+    $("loginForm").onsubmit = e => { e.preventDefault(); checkLogin(); };
+    $("pw").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); checkLogin(); } };
   }
   const savedKey = localStorage.getItem("k983_api_key");
   if (savedKey) $("apiKey").value = savedKey;
