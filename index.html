@@ -547,7 +547,7 @@ input, textarea, select { font: inherit; color: var(--text); }
       <button id="loginBtn">Enter</button>
     </div>
     <div class="login-error" id="loginError"></div>
-    <div style="margin-top:20px;font-size:.65rem;color:#555" id="versionStamp">v2026.12.26-1835</div>
+    <div style="margin-top:20px;font-size:.85rem;color:#888;font-weight:500" id="versionStamp">v2026.12.26-1837</div>
   </div>
 </div>
 
@@ -570,7 +570,7 @@ input, textarea, select { font: inherit; color: var(--text); }
     </div>
     <h1>K983</h1>
     <div class="header-right">
-      <span style="font-size:.6rem;color:#555;margin-right:8px">v2026.12.26-1835</span>
+      <span style="font-size:.75rem;color:#888;margin-right:8px;font-weight:500">v2026.12.26-1837</span>
       <button class="logout" id="logoutBtn">Logout</button>
     </div>
   </header>
@@ -824,13 +824,12 @@ function postHTML(t) {
 }
 
 function esc(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    "&": "&",
-    "<": "<",
-    ">": ">",
-    '"': """,
-    "'": "&#39;"
-  }[c]));
+  return String(s)
+    .replace(/&/g, "\u0026amp;")
+    .replace(/</g, "\u0026lt;")
+    .replace(/>/g, "\u0026gt;")
+    .replace(/"/g, "\u0026quot;")
+    .replace(/'/g, "\u0026#39;");
 }
 
 function updateCounter() {
