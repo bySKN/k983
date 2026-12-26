@@ -550,100 +550,6 @@ input, textarea, select { font: inherit; color: var(--text); }
   </div>
 </div>
 
-<div class="recruiter-page" id="recruitEditorPage">
-  <div style="width:100%;max-width:420px;padding:12px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <span style="color:#d4af37;font-weight:600;font-size:1rem">Edit Recruiting</span>
-      <button class="btn ghost" id="closeEditorBtn">Close</button>
-    </div>
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px;gap:16px">
-      <div>
-        <div style="font-size:.65rem;color:#888;margin-bottom:4px;text-transform:uppercase">Prep</div>
-        <div style="display:flex;gap:4px">
-          <input id="editPrepWins" placeholder="W" style="width:46px;padding:5px;font-size:.8rem;background:#1a1e26;border:1px solid #252a34;border-radius:4px;color:#f0f2f5" type="number">
-          <input id="editPrepLosses" placeholder="L" style="width:46px;padding:5px;font-size:.8rem;background:#1a1e26;border:1px solid #252a34;border-radius:4px;color:#f0f2f5" type="number">
-          <input id="editPrepStreak" placeholder="Str" style="width:50px;padding:5px;font-size:.8rem;background:#1a1e26;border:1px solid #252a34;border-radius:4px;color:#f0f2f5">
-        </div>
-      </div>
-      <div>
-        <div style="font-size:.65rem;color:#888;margin-bottom:4px;text-transform:uppercase">Battle</div>
-        <div style="display:flex;gap:4px">
-          <input id="editBattleWins" placeholder="W" style="width:46px;padding:5px;font-size:.8rem;background:#1a1e26;border:1px solid #252a34;border-radius:4px;color:#f0f2f5" type="number">
-          <input id="editBattleLosses" placeholder="L" style="width:46px;padding:5px;font-size:.8rem;background:#1a1e26;border:1px solid #252a34;border-radius:4px;color:#f0f2f5" type="number">
-          <input id="editBattleStreak" placeholder="Str" style="width:50px;padding:5px;font-size:.8rem;background:#1a1e26;border:1px solid #252a34;border-radius:4px;color:#f0f2f5">
-        </div>
-      </div>
-    </div>
-    <textarea id="editRecruitText" placeholder="Full recruiting text..." style="min-height:180px;font-size:.8rem;font-family:monospace;padding:8px;line-height:1.4;background:#1a1e26;border:1px solid #252a34;border-radius:6px;color:#f0f2f5;width:100%;resize:vertical"></textarea>
-    <button class="btn" id="saveRecruitBtn" style="margin-top:10px;width:100%">Save & Push</button>
-  </div>
-</div>
-  <img class="recruiter-logo" src="https://cdn.discordapp.com/attachments/1447663001199968338/1584271581872656585/ezgif-8ba9e01d77a2e1dc.gif?ex=6b296b63&is=6b2819e3&hm=8b834017d4531b26d86e418df6b8322a61fc3aafdaf161dcdacf8c4035f90430&" alt="K983">
-  <div class="recruiter-text">
-<strong class="gold">KINGDOM 983 IS RECRUITING!</strong>
-
-<div class="stats-grid">
-  <div class="stat-card">
-    <h4>Prep Phase</h4>
-    <div class="stat-row">
-      <div class="stat-item">
-        <div class="num green">11</div>
-        <div class="lbl">Wins</div>
-      </div>
-      <div class="stat-item">
-        <div class="num gold">79%</div>
-        <div class="lbl">Win Rate</div>
-      </div>
-      <div class="stat-item">
-        <div class="num red">3</div>
-        <div class="lbl">Losses</div>
-      </div>
-    </div>
-    <div class="streak-badge">9W Streak</div>
-  </div>
-  <div class="stat-card">
-    <h4>Battle Phase</h4>
-    <div class="stat-row">
-      <div class="stat-item">
-        <div class="num green">8</div>
-        <div class="lbl">Wins</div>
-      </div>
-      <div class="stat-item">
-        <div class="num gold">57%</div>
-        <div class="lbl">Win Rate</div>
-      </div>
-      <div class="stat-item">
-        <div class="num red">6</div>
-        <div class="lbl">Losses</div>
-      </div>
-    </div>
-    <div class="streak-badge">2W Streak</div>
-  </div>
-</div>
-
-We’re looking for:
-• Solo players
-• Small groups
-• Big groups
-
-<span class="gold">SLOTS ARE ALMOST FILLED!</span>
-
-If you’re searching for a kingdom with crazy activity, a lively World Chat, and an awesome Discord community, then Kingdom 983 is the place to be!
-
-<div class="divider"></div>
-United we stand, together we fight,
-A bunch of fools, but our future is bright!
-We laugh, we battle, we celebrate,
-Join Kingdom 983 before it’s too late!
-<div class="divider"></div>
-
-Secure your spot!
-Watch out:
-<a href="https://ks-atlas.com/kingdom/983" target="_blank">https://ks-atlas.com/kingdom/983</a>
-<a href="https://jeabslist.com/kingdoms/983" target="_blank">https://jeabslist.com/kingdoms/983</a>
-  </div>
-</div>
-
 <div class="app" id="app">
   <header class="header">
     <div class="header-left">
@@ -653,13 +559,11 @@ Watch out:
       </div>
       <div id="viewerControls" style="position:relative;display:none">
         <button class="vault-btn" id="vaultBtn">Links</button>
-        <button class="vault-btn" id="editRecruitBtn" style="display:none">Edit</button>
         <div class="vault-list" id="vaultList">
           <a href="https://kvk983planner.monitorhk2024.workers.dev/" target="_blank">KvK Planner</a>
           <a href="https://ks-atlas.com/kingdom/983" target="_blank">KS Atlas</a>
           <a href="https://jeabslist.com/kingdoms/983" target="_blank">Jeabs List</a>
           <a href="https://byskn.github.io/k983-outpost/" target="_blank">Outpost</a>
-          <a href="?recruiting">Recruiting</a>
         </div>
       </div>
     </div>
@@ -708,11 +612,8 @@ Watch out:
 <div class="status-bar" id="statusBar"></div>
 <div class="toast" id="toast"></div>
 
+<script src="auth.js"></script>
 <script>
-const PASSWORDS = {
-  "0000": "viewer",
-  "6666": "admin"
-};
 let role = "viewer";
 const MAX = 300;
 const REPO = "bySKN/k983";
@@ -725,12 +626,7 @@ const DEFAULTS = {
       text: "BEAR 2 @ 19:00 UTC (In 15 Min!)\n\n- Check Bear GC for updates\n- Switch gear to Bear setup NOW\n- STOP Terror rallies (5 min before & during Bear)\n- Send 1/1/98 joiner troops\n- Swap gear back after Bear" },
     { id: "t2", title: "Bear Hunt - Start", category: "Bear Hunt",
       text: "BEAR HUNT IS LIVE NOW!\n\n1. Confirm gear is Bear setup\n2. Fill open rallies\n3. NO Terror rallies until event ends\n\nLet’s get max scores!" }
-  ],
-  recruiting: {
-    prepWins: 11, prepLosses: 3, prepStreak: "9W",
-    battleWins: 8, battleLosses: 6, battleStreak: "2W",
-    text: "KINGDOM 983 IS RECRUITING!\n\nWe're looking for:\n• Solo players\n• Small groups\n• Big groups\n\nSLOTS ARE ALMOST FILLED!\n\nIf you're searching for a kingdom with crazy activity, a lively World Chat, and an awesome Discord community, then Kingdom 983 is the place to be!\n\nUnited we stand, together we fight,\nA bunch of fools, but our future is bright!\nWe laugh, we battle, we celebrate,\nJoin Kingdom 983 before it's too late!\n\nSecure your spot!\nWatch out:\nhttps://ks-atlas.com/kingdom/983\nhttps://jeabslist.com/kingdoms/983"
-  }
+  ]
 };
 
 let S = { categories: [], templates: [] };
@@ -748,16 +644,13 @@ async function sha256(str) {
 async function checkLogin() {
   const entered = $("pw").value;
   const isMobile = window.matchMedia("(max-width: 768px)").matches || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-  if (entered === "6666" && isMobile) {
+  const hash = await sha256(entered);
+  const matched = AUTH[hash];
+  if (matched === "admin" && isMobile) {
     $("loginError").textContent = "Admin not available on mobile";
     $("pw").value = "";
     $("pw").focus();
     return;
-  }
-  const hash = await sha256(entered);
-  let matched = null;
-  for (const [pw, r] of Object.entries(PASSWORDS)) {
-    if (hash === await sha256(pw)) { matched = r; break; }
   }
   if (matched) {
     role = matched;
@@ -776,7 +669,7 @@ async function checkLogin() {
 function showApp() {
   $("login").style.display = "none";
   $("app").classList.add("visible");
-  load().then(() => { render(); updateRecruitingPage(); });
+  load().then(() => { render(); });
 }
 
 function initAuth() {
@@ -849,7 +742,6 @@ function render() {
 
   $("newBtn").style.display = role === "admin" ? "" : "none";
   $("adminControls").style.display = role === "admin" ? "" : "none";
-  $("editRecruitBtn").style.display = role === "admin" ? "" : "none";
   $("viewerControls").style.display = "";
   updateCounter();
   if (role === "admin") setupDrag();
@@ -1057,69 +949,6 @@ $("saveBtn").onclick = () => {
   saveLocal(); closeComposer(); render(); toast("Saved");
 };
 
-$("editRecruitBtn").onclick = () => {
-  $("recruitEditorPage").classList.add("on");
-  updateRecruitingPage();
-};
-$("closeEditorBtn").onclick = () => $("recruitEditorPage").classList.remove("on");
-
-$("saveRecruitBtn").onclick = () => {
-  if (!S.recruiting) S.recruiting = {};
-  S.recruiting.prepWins = parseInt($("editPrepWins").value) || 0;
-  S.recruiting.prepLosses = parseInt($("editPrepLosses").value) || 0;
-  S.recruiting.prepStreak = $("editPrepStreak").value.trim() || "0W";
-  S.recruiting.battleWins = parseInt($("editBattleWins").value) || 0;
-  S.recruiting.battleLosses = parseInt($("editBattleLosses").value) || 0;
-  S.recruiting.battleStreak = $("editBattleStreak").value.trim() || "0W";
-  S.recruiting.text = $("editRecruitText").value;
-  saveLocal();
-  updateRecruitingPage();
-  const token = $("apiKey").value.trim();
-  if (token) {
-    pushToGitHub(token);
-    toast("Saved & pushing…");
-  } else {
-    toast("Saved locally – enter Key and press Update");
-  }
-};
-
-function updateRecruitingPage() {
-  const r = S.recruiting || DEFAULTS.recruiting;
-  const prepRate = r.prepWins + r.prepLosses > 0 ? Math.round(r.prepWins / (r.prepWins + r.prepLosses) * 100) : 0;
-  const battleRate = r.battleWins + r.battleLosses > 0 ? Math.round(r.battleWins / (r.battleWins + r.battleLosses) * 100) : 0;
-  const text = r.text || DEFAULTS.recruiting.text;
-  const lines = text.split("\n");
-  let html = `<strong class="gold">${lines[0] || ""}</strong>\n\n<div class="stats-grid">
-  <div class="stat-card">
-    <h4>Prep Phase</h4>
-    <div class="stat-row">
-      <div class="stat-item"><div class="num green">${r.prepWins}</div><div class="lbl">Wins</div></div>
-      <div class="stat-item"><div class="num gold">${prepRate}%</div><div class="lbl">Win Rate</div></div>
-      <div class="stat-item"><div class="num red">${r.prepLosses}</div><div class="lbl">Losses</div></div>
-    </div>
-    <div class="streak-badge">${r.prepStreak} Streak</div>
-  </div>
-  <div class="stat-card">
-    <h4>Battle Phase</h4>
-    <div class="stat-row">
-      <div class="stat-item"><div class="num green">${r.battleWins}</div><div class="lbl">Wins</div></div>
-      <div class="stat-item"><div class="num gold">${battleRate}%</div><div class="lbl">Win Rate</div></div>
-      <div class="stat-item"><div class="num red">${r.battleLosses}</div><div class="lbl">Losses</div></div>
-    </div>
-    <div class="streak-badge">${r.battleStreak} Streak</div>
-  </div>
-</div>\n\n`;
-  html += lines.slice(1).map(l => l.includes("http") ? `<a href="${l}" target="_blank">${l}</a>` : l).join("\n");
-  document.querySelector(".recruiter-text").innerHTML = html;
-  $("editPrepWins").value = r.prepWins;
-  $("editPrepLosses").value = r.prepLosses;
-  $("editPrepStreak").value = r.prepStreak;
-  $("editBattleWins").value = r.battleWins;
-  $("editBattleLosses").value = r.battleLosses;
-  $("editBattleStreak").value = r.battleStreak;
-  $("editRecruitText").value = text;
-}
-
 $("text").oninput = updateCounter;
 $("title").oninput = updateCounter;
 
@@ -1192,13 +1021,6 @@ $("updateBtn").onclick = () => {
   pushToGitHub(token);
 };
 
-function checkRecruitingLink() {
-  if (new URLSearchParams(location.search).has("recruiting")) {
-    $("recruiterPage").classList.add("on");
-    load().then(updateRecruitingPage);
-  }
-}
-checkRecruitingLink();
 document.addEventListener("click", e => {
   if (!e.target.closest("#viewerControls")) $("vaultList").classList.remove("on");
 });
