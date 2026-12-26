@@ -642,27 +642,32 @@ async function sha256(str) {
 }
 
 async function checkLogin() {
-  const entered = $("pw").value;
+  const entered = $("pw").value.trim();
+  if (!entered) return;
   const isMobile = window.matchMedia("(max-width: 768px)").matches || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-  const hash = await sha256(entered);
-  const matched = AUTH[hash];
-  if (matched === "admin" && isMobile) {
-    $("loginError").textContent = "Admin not available on mobile";
-    $("pw").value = "";
-    $("pw").focus();
-    return;
-  }
-  if (matched) {
-    role = matched;
-    sessionStorage.setItem("k983_auth", "1");
-    sessionStorage.setItem("k983_role", role);
-    localStorage.setItem("k983_auth", "1");
-    localStorage.setItem("k983_role", role);
-    showApp();
-  } else {
-    $("loginError").textContent = "Incorrect password";
-    $("pw").value = "";
-    $("pw").focus();
+  try {
+    const hash = await sha256(entered);
+    const matched = (typeof AUTH !== "undefined") ? AUTH[hash] : null;
+    if (matched === "admin" && isMobile) {
+      $("loginError").textContent = "Admin not available on mobile";
+      $("pw").value = "";
+      $("pw").focus();
+      return;
+    }
+    if (matched) {
+      role = matched;
+      sessionStorage.setItem("k983_auth", "1");
+      sessionStorage.setItem("k983_role", role);
+      localStorage.setItem("k983_auth", "1");
+      localStorage.setItem("k983_role", role);
+      showApp();
+    } else {
+      $("loginError").textContent = "Incorrect password";
+      $("pw").value = "";
+      $("pw").focus();
+    }
+  } catch (e) {
+    $("loginError").textContent = "Login error";
   }
 }
 
