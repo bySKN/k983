@@ -67,7 +67,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 .wrap {
   max-width: 720px;
   margin: 0 auto;
-  padding: 0 20px 100px;
+  padding: 0 20px 120px;
 }
 
 .header {
@@ -432,7 +432,7 @@ input, textarea, select { font: inherit; color: var(--text); }
   right: 0;
   background: var(--bg);
   border-top: 1px solid var(--line);
-  padding: 14px 16px 16px;
+  padding: 18px 16px 22px;
   display: flex;
   gap: 8px;
   overflow-x: auto;
@@ -600,7 +600,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:8px;right:12px;font-size:.7rem;color:#666;font-weight:500;z-index:60;pointer-events:none">2:47 PM 9fff57d</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#555;font-weight:500;z-index:60;pointer-events:none">2:53 PM c4e1c4d</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -876,9 +876,11 @@ async function copyText(text) {
 
 async function pushToGitHub(token) {
   localStorage.setItem("k983_api_key", token);
-  const status = $("statusBar");
-  status.textContent = "Saving to GitHub…";
-  status.classList.add("on");
+  const overlay = document.createElement("div");
+  overlay.id = "updateOverlay";
+  overlay.style.cssText = "position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;color:#888;font-size:1rem";
+  overlay.textContent = "Updating…";
+  document.body.appendChild(overlay);
   $("updateBtn").disabled = true;
   try {
     const getRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${DATA_FILE}`, {
@@ -909,7 +911,7 @@ async function pushToGitHub(token) {
       throw new Error(err.message || "Push failed");
     }
 
-    status.textContent = "Saved. Waiting for live update…";
+    overlay.textContent = "Waiting for live…";
     const expected = JSON.stringify(S);
     let tries = 0;
     const check = async () => {
@@ -919,22 +921,22 @@ async function pushToGitHub(token) {
         if (res.ok) {
           const remote = await res.text();
           if (remote.trim() === expected.trim()) {
-            status.textContent = "Update live – refresh to see changes";
-            $("updateBtn").disabled = false;
+            overlay.textContent = "Done. Reloading…";
+            setTimeout(() => location.reload(), 800);
             return;
           }
         }
       } catch {}
       if (tries < 20) setTimeout(check, 4000);
       else {
-        status.textContent = "Saved. Hard-refresh in a moment.";
-        $("updateBtn").disabled = false;
+        overlay.textContent = "Saved. Reloading…";
+        setTimeout(() => location.reload(), 1500);
       }
     };
     setTimeout(check, 5000);
   } catch (e) {
-    status.textContent = "Update failed: " + e.message;
-    $("updateBtn").disabled = false;
+    overlay.textContent = "Update failed: " + e.message;
+    setTimeout(() => { overlay.remove(); $("updateBtn").disabled = false; }, 3000);
   }
 }
 
