@@ -189,17 +189,26 @@
     },
     {
       "id": "t1797786612940",
-      "title": "BEAR 1 (12:15)",
-      "text": "Bear 1 at 12:30 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
+      "title": "BEAR 1 (12:20)",
+      "text": "Bear 1 at 12:35 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
       "category": "Bear Hunt",
       "pinned": false
     },
     {
       "id": "t1797785705567",
-      "title": "BEAR 3 (2:45)",
-      "text": "Bear 3 at 3:00 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
+      "title": "BEAR 3 (3:45)",
+      "text": "Bear 3 at 04:00 UTC starts in 15 minutes!\n\n•Please check with your Bear GC for updates \n\n• No Terror rallies 5 minutes before Bear starts or during the Bear event. \n\n• Change your gear to your Bear heroes before Bear, and switch it back afterward!",
       "category": "Bear Hunt",
       "pinned": false
     }
-  ]
+  ],
+  "recruiting": {
+    "prepWins": 11,
+    "prepLosses": 3,
+    "prepStreak": "9W",
+    "battleWins": 8,
+    "battleLosses": 6,
+    "battleStreak": "2W",
+    "text": "KINGDOM 983 IS RECRUITING!\n\nWe're looking for:\n• Solo players\n• Small groups\n• Big groups\n\nSLOTS ARE ALMOST FILLED!\n\nIf you're searching for a kingdom with crazy activity, a lively World Chat, and an awesome Discord community, then Kingdom 983 is the place to be!\n\nUnited we stand, together we fight,\nA bunch of fools, but our future is bright!\nWe laugh, we battle, we celebrate,\nJoin Kingdom 983 before it's too late!\n\nSecure your spot!\nWatch out:\nhttps://ks-atlas.com/kingdom/983\nhttps://jeabslist.com/kingdoms/983"
+  }
 }
