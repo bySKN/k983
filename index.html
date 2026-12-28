@@ -73,65 +73,96 @@ input, textarea, select { font: inherit; color: var(--text); }
 .header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 20px 12px;
+  gap: 16px;
+  padding: 12px 24px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 16px;
-  position: relative;
   width: 100%;
   box-sizing: border-box;
 }
-.header-left {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  flex: 1;
-  min-width: 0;
-  z-index: 1;
-}
-.header-left input {
-  width: 90px;
-  max-width: 100%;
-  padding: 6px 8px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  outline: none;
-  font-size: .75rem;
-}
-.header-left input:focus { border-color: var(--text); }
-.header-left .btn {
-  padding: 6px 10px;
-  font-size: .75rem;
-  flex: none;
-  white-space: nowrap;
-}
 .header h1 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #d4af37;
-  text-shadow: 0 0 8px rgba(212, 175, 55, .4);
-  margin-right: 12px;
+  letter-spacing: 0.18em;
+  color: #fff;
+  margin: 0;
   flex: none;
 }
 .search-box {
   flex: 1;
-  max-width: 280px;
-  margin: 0 12px;
 }
 .search-box input {
   width: 100%;
-  padding: 7px 12px;
+  padding: 8px 14px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-radius: 6px;
   outline: none;
-  font-size: .85rem;
+  font-size: .9rem;
   color: var(--text);
 }
 .search-box input:focus { border-color: var(--accent); }
 .search-box input::placeholder { color: var(--muted); }
+.menu-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+  cursor: pointer;
+  flex: none;
+}
+.menu-btn:hover { color: var(--text); border-color: var(--text); }
+.menu-drop {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  min-width: 180px;
+  display: none;
+  z-index: 200;
+}
+.menu-drop.on { display: block; }
+.menu-drop .row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.menu-drop input {
+  flex: 1;
+  padding: 6px 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: .75rem;
+  color: var(--text);
+}
+.menu-drop .btn {
+  padding: 6px 10px;
+  font-size: .75rem;
+}
+.menu-drop a, .menu-drop button.logout {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  font-size: .8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.menu-drop a:hover, .menu-drop button.logout:hover { background: var(--surface); }
+.header-right {
+  position: relative;
+  flex: none;
+}
 .login-box h1 {
   font-size: 2rem;
   font-weight: 700;
@@ -574,25 +605,23 @@ input, textarea, select { font: inherit; color: var(--text); }
   <header class="header">
     <h1>K983</h1>
     <div class="search-box">
-      <input type="text" id="search" placeholder="Search messages…" autocomplete="off">
+      <input type="text" id="search" placeholder="Search…" autocomplete="off">
     </div>
-    <div class="header-left">
-      <div id="adminControls">
-        <input type="password" id="apiKey" placeholder="Key" autocomplete="off">
-        <button class="btn" id="updateBtn">Update</button>
-      </div>
-      <div id="viewerControls" style="position:relative;display:none">
-        <button class="vault-btn" id="vaultBtn">Links</button>
-        <div class="vault-list" id="vaultList">
+    <div class="header-right">
+      <button class="menu-btn" id="menuBtn">•••</button>
+      <div class="menu-drop" id="menuDrop">
+        <div id="adminControls" class="row">
+          <input type="password" id="apiKey" placeholder="Key" autocomplete="off">
+          <button class="btn" id="updateBtn">Update</button>
+        </div>
+        <div id="viewerControls">
           <a href="https://kvk983planner.monitorhk2024.workers.dev/" target="_blank">KvK Planner</a>
           <a href="https://ks-atlas.com/kingdom/983" target="_blank">KS Atlas</a>
           <a href="https://jeabslist.com/kingdoms/983" target="_blank">Jeabs List</a>
           <a href="https://byskn.github.io/k983-outpost/" target="_blank">Outpost</a>
         </div>
+        <button class="logout" id="logoutBtn">Logout</button>
       </div>
-    </div>
-    <div class="header-right">
-      <button class="logout" id="logoutBtn">Logout</button>
     </div>
   </header>
   <div class="wrap">
@@ -621,7 +650,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">8fbae5a</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">15bf7ca</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -1062,9 +1091,9 @@ $("updateBtn").onclick = () => {
 };
 
 document.addEventListener("click", e => {
-  if (!e.target.closest("#viewerControls")) $("vaultList").classList.remove("on");
+  if (!e.target.closest(".header-right")) $("menuDrop").classList.remove("on");
 });
-$("vaultBtn").onclick = () => $("vaultList").classList.toggle("on");
+$("menuBtn").onclick = () => $("menuDrop").classList.toggle("on");
 $("search").oninput = () => {
   query = $("search").value.trim();
   render();
