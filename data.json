@@ -4,11 +4,8 @@
     "Vote",
     "Messages",
     "Bear Hunt",
-    "Vikings",
-    "Alliance Championship",
     "KvK",
     "Flamedragon Tyrant",
-    "All Out",
     "Alliance Brawl",
     "Strongest Governor",
     "Alliance Mobilization"
@@ -116,7 +113,7 @@
       "id": "t1797789211043",
       "title": "All Out Rules (Flamedragon Tyrant)",
       "text": "All Out Rules\n\nPlease don't attack any resource tiles or NAP city during this All Out event. We are gathering resources for the Flamedragon Tyrant boosts...",
-      "category": "All Out",
+      "category": "Events",
       "pinned": false
     },
     {
@@ -172,21 +169,7 @@
       "id": "t1797788571928",
       "title": "AC Reminder",
       "text": "Friendly reminder!\n\n• Please register or update your troops for Alliance Championship while the buffs are still active.\n\n• For the middle lane, please use a 60:40:0 formation.",
-      "category": "Alliance Championship",
-      "pinned": false
-    },
-    {
-      "id": "t1797788563556",
-      "title": "Vikings - 19 UTC",
-      "text": "Vikings - 19 UTC\n- Send out infantry and cavalry\n- HQ: Wave 10/20 (max. 95K)",
-      "category": "Vikings",
-      "pinned": false
-    },
-    {
-      "id": "t1797788553782",
-      "title": "Vikings - 12 UTC",
-      "text": "Vikings - 12 UTC\n- Send out infantry and cavalry\n- HQ: Wave 10/20 (max. 95K)",
-      "category": "Vikings",
+      "category": "Events",
       "pinned": false
     },
     {
