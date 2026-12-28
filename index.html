@@ -676,7 +676,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">199bb8d</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">78403d6</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -1124,6 +1124,13 @@ $("search").oninput = () => {
   query = $("search").value.trim();
   render();
 };
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+    e.preventDefault();
+    $("search").focus();
+    $("search").select();
+  }
+});
 function applyTheme() {
   const theme = localStorage.getItem("k983_theme") || "default";
   document.documentElement.dataset.theme = theme === "oled" ? "oled" : "";
