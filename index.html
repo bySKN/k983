@@ -108,6 +108,13 @@ input, textarea, select { font: inherit; color: var(--text); }
   max-width: 680px;
   padding: 0 20px;
   box-sizing: border-box;
+  z-index: 10;
+  pointer-events: auto;
+}
+#themeBtn {
+  font-size: 1.15rem;
+  padding: 4px 10px;
+  line-height: 1;
 }
 .search-box input {
   width: 100%;
@@ -183,6 +190,9 @@ input, textarea, select { font: inherit; color: var(--text); }
 .header-right {
   position: relative;
   flex: none;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
 }
 .login-box h1 {
   font-size: 2rem;
@@ -340,12 +350,6 @@ input, textarea, select { font: inherit; color: var(--text); }
   border-radius: 4px;
 }
 .vault-list a:hover { background: var(--surface); }
-.header-right {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
-  z-index: 1;
-}
 
 @media (max-width: 640px) {
   .header {
@@ -672,7 +676,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">7f0181c</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">0fac2c0</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
