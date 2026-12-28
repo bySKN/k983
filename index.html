@@ -19,6 +19,16 @@
   --radius: 10px;
   --radius-sm: 6px;
 }
+[data-theme="oled"] {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --card: #111111;
+  --text: #e8e8e8;
+  --muted: #666666;
+  --line: #1a1a1a;
+  --accent: #333333;
+  --accent-text: #ffffff;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
@@ -98,8 +108,6 @@ input, textarea, select { font: inherit; color: var(--text); }
   max-width: 680px;
   padding: 0 20px;
   box-sizing: border-box;
-  z-index: 10;
-  pointer-events: auto;
 }
 .search-box input {
   width: 100%;
@@ -621,6 +629,7 @@ input, textarea, select { font: inherit; color: var(--text); }
       <input type="text" id="search" placeholder="Search…" autocomplete="off">
     </div>
     <div class="header-right">
+      <button class="menu-btn" id="themeBtn" title="Toggle OLED">●</button>
       <button class="menu-btn" id="menuBtn">•••</button>
       <div class="menu-drop" id="menuDrop">
         <div id="adminControls" class="row">
@@ -1111,13 +1120,18 @@ $("search").oninput = () => {
   query = $("search").value.trim();
   render();
 };
-document.addEventListener("keydown", e => {
-  if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-    e.preventDefault();
-    $("search").focus();
-    $("search").select();
-  }
-});
+function applyTheme() {
+  const theme = localStorage.getItem("k983_theme") || "default";
+  document.documentElement.dataset.theme = theme === "oled" ? "oled" : "";
+  $("themeBtn").textContent = theme === "oled" ? "○" : "●";
+}
+$("themeBtn").onclick = () => {
+  const current = localStorage.getItem("k983_theme") || "default";
+  const next = current === "oled" ? "default" : "oled";
+  localStorage.setItem("k983_theme", next);
+  applyTheme();
+};
+applyTheme();
 initAuth();
 </script>
 </body>
