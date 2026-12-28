@@ -425,6 +425,25 @@ input, textarea, select { font: inherit; color: var(--text); }
 }
 .composer input:focus, .composer textarea:focus { border-color: var(--accent); }
 .composer textarea { min-height: 80px; resize: vertical; }
+.vote-opt {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+  align-items: center;
+}
+.vote-opt input {
+  flex: 1;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+.vote-opt .rm {
+  padding: 4px 8px;
+  color: var(--danger);
+  font-size: .9rem;
+}
 .composer-row {
   display: flex;
   gap: 8px;
@@ -681,6 +700,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
     <div class="toolbar">
       <button class="btn" id="newBtn" style="padding:8px 14px">+</button>
+      <button class="btn" id="voteBtn" style="padding:8px 14px;display:none">Vote</button>
       <div class="cat-name" id="catName"></div>
       <button class="del-cat-btn" id="delCatBtn" hidden>×</button>
     </div>
@@ -697,13 +717,27 @@ input, textarea, select { font: inherit; color: var(--text); }
       </div>
     </div>
 
+    <div class="composer" id="voteComposer" hidden>
+      <input id="voteTitle" placeholder="Vote Title" maxlength="100">
+      <div id="voteOptions"></div>
+      <button type="button" class="btn ghost" id="addOptionBtn" style="width:100%;margin-bottom:8px">+ Add Option</button>
+      <label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.85rem">
+        <input type="checkbox" id="voteMulti"> Multi-selection
+      </label>
+      <div class="composer-row">
+        <span style="flex:1"></span>
+        <button class="btn ghost" id="voteCancelBtn">Cancel</button>
+        <button class="btn" id="voteSaveBtn" disabled>Save Vote</button>
+      </div>
+    </div>
+
     <div class="feed" id="feed"></div>
   </div>
 </div>
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">1810cc3</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">9a200ca</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -856,6 +890,7 @@ function render() {
     : `<div class="empty">No messages yet.</div>`;
 
   $("newBtn").style.display = role === "admin" ? "" : "none";
+  $("voteBtn").style.display = role === "admin" ? "" : "none";
   $("adminControls").style.display = role === "admin" ? "" : "none";
   $("viewerControls").style.display = "";
   updateCounter();
@@ -913,6 +948,7 @@ function setupDrag() {
 }
 
 function postHTML(t) {
+  if (t.type === "vote") return voteHTML(t);
   const actions = role === "admin"
     ? `<button class="act copy" data-act="copy">Copy</button>
        <button class="act" data-act="pin">${t.pinned ? "Unpin" : "Pin"}</button>
@@ -927,6 +963,29 @@ function postHTML(t) {
       <span class="post-title">${esc(t.title)}</span>
     </div>
     <div class="post-text">${esc(t.text)}</div>
+    <div class="post-actions">${actions}</div>
+  </div>`;
+}
+
+function voteHTML(t) {
+  const multi = t.multi ? "[Multi] " : "";
+  const actions = role === "admin"
+    ? `<button class="act" data-act="del">Delete</button>`
+    : "";
+  const opts = (t.options || []).map((o, i) =>
+    `<div style="display:flex;gap:6px;align-items:center;margin:4px 0">
+      <span style="flex:1">${i + 1}. ${esc(o)}</span>
+      <button class="act" data-act="copyopt" data-opt="${esc(o)}">Copy</button>
+    </div>`
+  ).join("");
+  return `
+  <div class="post ${t.pinned ? "pinned" : ""}" data-id="${t.id}">
+    <div class="post-header">
+      <span class="post-cat">Alliance Vote</span>
+      <span class="post-title">${multi}${esc(t.title)}</span>
+      <button class="act" data-act="copytitle">Copy</button>
+    </div>
+    <div class="post-text">${opts}</div>
     <div class="post-actions">${actions}</div>
   </div>`;
 }
@@ -1056,6 +1115,75 @@ $("logoutBtn").onclick = () => {
 };
 
 $("newBtn").onclick = () => openComposer();
+$("voteBtn").onclick = openVoteComposer;
+
+function openVoteComposer() {
+  if (!S.categories.includes("Alliance Vote")) {
+    S.categories.push("Alliance Vote");
+  }
+  $("voteTitle").value = "";
+  $("voteMulti").checked = false;
+  renderVoteOptions(["", "", ""]);
+  $("voteComposer").hidden = false;
+  $("composer").hidden = true;
+  $("voteTitle").focus();
+}
+
+function renderVoteOptions(opts) {
+  $("voteOptions").innerHTML = opts.map((o, i) =>
+    `<div class="vote-opt">
+      <input class="vopt" value="${esc(o)}" placeholder="Option ${i + 1}" maxlength="30">
+      <button type="button" class="rm" data-i="${i}">×</button>
+    </div>`
+  ).join("");
+  $("voteOptions").querySelectorAll(".rm").forEach(btn => {
+    btn.onclick = () => {
+      const inputs = [...$("voteOptions").querySelectorAll(".vopt")];
+      const vals = inputs.map(inp => inp.value);
+      vals.splice(+btn.dataset.i, 1);
+      renderVoteOptions(vals.length ? vals : [""]);
+      updateVoteSave();
+    };
+  });
+  $("voteOptions").querySelectorAll(".vopt").forEach(inp => inp.oninput = updateVoteSave);
+}
+
+function updateVoteSave() {
+  const title = $("voteTitle").value.trim();
+  const opts = [...$("voteOptions").querySelectorAll(".vopt")].map(i => i.value.trim()).filter(Boolean);
+  $("voteSaveBtn").disabled = !title || opts.length < 2;
+}
+
+$("addOptionBtn").onclick = () => {
+  const inputs = [...$("voteOptions").querySelectorAll(".vopt")];
+  const vals = inputs.map(inp => inp.value);
+  vals.push("");
+  renderVoteOptions(vals);
+};
+
+$("voteCancelBtn").onclick = () => { $("voteComposer").hidden = true; };
+$("voteTitle").oninput = updateVoteSave;
+$("voteSaveBtn").onclick = () => {
+  const title = $("voteTitle").value.trim();
+  const options = [...$("voteOptions").querySelectorAll(".vopt")].map(i => i.value.trim()).filter(Boolean);
+  if (!title || options.length < 2) return;
+  if (!S.categories.includes("Alliance Vote")) S.categories.push("Alliance Vote");
+  S.templates.unshift({
+    id: "v" + Date.now(),
+    type: "vote",
+    title,
+    options,
+    multi: $("voteMulti").checked,
+    category: "Alliance Vote",
+    pinned: false
+  });
+  saveLocal();
+  $("voteComposer").hidden = true;
+  currentCat = "Alliance Vote";
+  sessionStorage.setItem("k983_cat", currentCat);
+  render();
+  toast("Vote saved");
+};
 $("cancelBtn").onclick = closeComposer;
 $("saveBtn").onclick = () => {
   const title = $("title").value.trim();
@@ -1126,6 +1254,8 @@ $("feed").onclick = async e => {
   if (!t) return;
   const act = btn.dataset.act;
   if (act === "copy") copyText(t.text);
+  else if (act === "copytitle") copyText(t.title);
+  else if (act === "copyopt") copyText(btn.dataset.opt);
   else if (act === "pin") { t.pinned = !t.pinned; saveLocal(); render(); }
   else if (act === "edit") openComposer(t);
   else if (act === "del") {
