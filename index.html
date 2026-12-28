@@ -703,7 +703,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">9882a81</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">67cb42e</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -825,7 +825,7 @@ function saveLocal() { localStorage.setItem("k983_data", JSON.stringify(S)); }
 function visible() {
   const q = query.toLowerCase();
   return S.templates
-    .filter(t => currentCat === "ALL" || t.category === currentCat)
+    .filter(t => q || currentCat === "ALL" || t.category === currentCat)
     .filter(t => !q || t.title.toLowerCase().includes(q) || t.text.toLowerCase().includes(q))
     .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 }
