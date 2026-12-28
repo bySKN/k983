@@ -1,7 +1,7 @@
 {
   "categories": [
     "Events",
-    "Alliance Vote",
+    "Vote",
     "Messages",
     "Schedule",
     "Reminders",
@@ -27,7 +27,7 @@
         "Can't send all troops out"
       ],
       "multi": true,
-      "category": "Alliance Vote",
+      "category": "Vote",
       "pinned": false
     },
     {
