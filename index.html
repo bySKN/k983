@@ -328,27 +328,6 @@ input, textarea, select { font: inherit; color: var(--text); }
 }
 .composer input:focus, .composer textarea:focus { border-color: var(--accent); }
 .composer textarea { min-height: 80px; resize: vertical; }
-.type-row { display: flex; gap: 6px; margin-bottom: 8px; }
-.type-btn {
-  padding: 5px 12px; border-radius: 6px; background: var(--surface);
-  color: var(--muted); font-size: .8rem; font-weight: 500; border: 1px solid var(--line);
-}
-.type-btn.on { background: var(--accent); color: var(--text); border-color: var(--accent); }
-.icons-row {
-  display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; max-height: 72px; overflow-y: auto;
-}
-.icon-btn {
-  width: 28px; height: 28px; border-radius: 4px; background: var(--surface);
-  border: 1px solid var(--line); font-size: 1rem; cursor: pointer; display: flex;
-  align-items: center; justify-content: center;
-}
-.icon-btn:hover { border-color: var(--accent); }
-.preview {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  padding: 8px 10px; margin: 6px 0; font-size: .85rem; min-height: 40px; color: var(--text);
-  white-space: pre-wrap; word-break: break-word;
-}
-.preview .ico { display: inline-block; width: 16px; height: 16px; vertical-align: middle; margin: 0 1px; }
 .composer-row {
   display: flex;
   gap: 8px;
@@ -607,19 +586,12 @@ input, textarea, select { font: inherit; color: var(--text); }
     </div>
 
     <div class="composer" id="composer" hidden>
-      <div class="type-row" id="typeRow">
-        <button type="button" class="type-btn on" data-type="chat">Chat</button>
-        <button type="button" class="type-btn" data-type="notice">Alliance Notice</button>
-        <button type="button" class="type-btn" data-type="label">Alliance Label</button>
-      </div>
       <input id="title" placeholder="Title" maxlength="80">
-      <textarea id="text" placeholder="Message"></textarea>
-      <div class="icons-row" id="iconsRow"></div>
-      <div class="preview" id="preview"></div>
+      <textarea id="text" placeholder="Message (max 300 characters)"></textarea>
       <div class="composer-row">
         <select id="cat"></select>
         <span style="flex:1"></span>
-        <span id="counter" style="color:var(--muted);font-size:.75rem">0/500</span>
+        <span id="counter" style="color:var(--muted);font-size:.75rem">0/300</span>
         <button class="btn ghost" id="cancelBtn">Cancel</button>
         <button class="btn" id="saveBtn" disabled>Save</button>
       </div>
@@ -631,7 +603,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">1a52972</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">bc26632</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -670,46 +642,6 @@ let query = "";
 let editingId = null;
 
 const $ = id => document.getElementById(id);
-
-const LIMITS = { chat: 500, notice: 300, label: 140 };
-const ICONS = [
-  { c: "\uE001", e: "💎", n: "Gems" },
-  { c: "\uE002", e: "🍞", n: "Bread" },
-  { c: "\uE003", e: "🪵", n: "Wood" },
-  { c: "\uE004", e: "🪨", n: "Stone" },
-  { c: "\uE005", e: "⛏️", n: "Iron" },
-  { c: "\uE006", e: "🪙", n: "Gold" },
-  { c: "\uE007", e: "📘", n: "Hero XP" },
-  { c: "\uE009", e: "🎫", n: "Arena Token" },
-  { c: "\uE010", e: "🏆", n: "Truegold" },
-  { c: "\uE011", e: "🔮", n: "Pearl of Enigma" },
-  { c: "\uE012", e: "📦", n: "Gem crate" },
-  { c: "\uE013", e: "🏗️", n: "Construction Speedup" },
-  { c: "\uE014", e: "⚔️", n: "Training Speedup" },
-  { c: "\uE015", e: "🔬", n: "Research Speedup" },
-  { c: "\uE016", e: "🔨", n: "Forgehammer" },
-  { c: "\uE017", e: "⚡", n: "General Speedup" },
-  { c: "\uE018", e: "🪙", n: "Adventure Coin" },
-  { c: "\uE019", e: "⭐", n: "Mythic General Hero Shard" },
-  { c: "\uE020", e: "🎃", n: "Pumpkin candy" },
-  { c: "\uE021", e: "🍗", n: "Drumstick" },
-  { c: "\uE022", e: "🌭", n: "Hotdog" },
-  { c: "\uE029", e: "🍬", n: "Halloween Candy" },
-  { c: "\uE034", e: "🍑", n: "Lucky Peach" },
-  { c: "\uE036", e: "🐾", n: "Paw badge" },
-  { c: "\uE040", e: "🔋", n: "Energy Bar" },
-  { c: "\uE041", e: "🛡️", n: "Defense Points" },
-  { c: "\uE042", e: "😊", n: "Elysium Coin" },
-  { c: "\uE043", e: "🦴", n: "Buttery Bones" },
-  { c: "\uE044", e: "🔷", n: "Alliance Brawl Points" },
-  { c: "\uE046", e: "🪙", n: "Twinstar Coin" },
-  { c: "\uE047", e: "❓", n: "Mystery Badge" },
-  { c: "\uE048", e: "🎲", n: "Twin Star Dice" },
-  { c: "\uE049", e: "💎", n: "Crystal Dice" }
-];
-const iconMap = Object.fromEntries(ICONS.map(i => [i.c, i]));
-
-let currentType = "chat";
 
 async function sha256(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
@@ -886,58 +818,49 @@ function postHTML(t) {
        <button class="act" data-act="del">Delete</button>`
     : `<button class="act copy" data-act="copy">Copy</button>`;
   const drag = role === "admin" ? 'draggable="true"' : "";
-  const typeLabel = t.type === "notice" ? "Notice" : t.type === "label" ? "Label" : "Chat";
   return `
   <div class="post ${t.pinned ? "pinned" : ""}" data-id="${t.id}" ${drag}>
     <div class="post-header">
       <span class="post-cat">${t.category}</span>
       <span class="post-title">${esc(t.title)}</span>
-      <span style="font-size:.65rem;color:#888;margin-left:6px">${typeLabel}</span>
     </div>
-    <div class="post-text">${renderIcons(esc(t.text))}</div>
+    <div class="post-text">${esc(t.text)}</div>
     <div class="post-actions">${actions}</div>
   </div>`;
 }
 
-function renderIcons(html) {
-  return html.replace(/[\uE000-\uE0FF]/g, c => {
-    const ic = iconMap[c];
-    return ic ? `<span class="ico" title="${ic.n}">${ic.e}</span>` : c;
-  });
+function esc(s) {
+  return String(s)
+    .replace(/&/g, "\u0026amp;")
+    .replace(/</g, "\u0026lt;")
+    .replace(/>/g, "\u0026gt;")
+    .replace(/"/g, "\u0026quot;")
+    .replace(/'/g, "\u0026#39;");
 }
 
 function updateCounter() {
-  const limit = LIMITS[currentType] || 500;
   const n = $("text").value.length;
-  $("counter").textContent = n + "/" + limit;
-  $("counter").style.color = n > limit ? "var(--danger)" : "var(--muted)";
-  $("saveBtn").disabled = !$("title").value.trim() || !$("text").value.trim() || n > limit;
-  updatePreview();
+  $("counter").textContent = n + "/300";
+  $("counter").style.color = n > MAX ? "var(--danger)" : "var(--muted)";
+  $("saveBtn").disabled = !$("title").value.trim() || !$("text").value.trim();
 }
 
-function updatePreview() {
-  const text = $("text").value;
-  $("preview").innerHTML = text ? renderIcons(esc(text)) : '<span style="color:#555">Preview</span>';
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  setTimeout(() => t.classList.remove("on"), 1800);
 }
 
 function openComposer(edit = null) {
   editingId = edit ? edit.id : null;
-  currentType = edit?.type || "chat";
-  document.querySelectorAll(".type-btn").forEach(b => b.classList.toggle("on", b.dataset.type === currentType));
   $("title").value = edit ? edit.title : "";
   $("text").value = edit ? edit.text : "";
   const defaultCat = (currentCat !== "ALL" && S.categories.includes(currentCat)) ? currentCat : S.categories[0];
   $("cat").value = edit ? edit.category : defaultCat;
   $("composer").hidden = false;
-  renderIconsRow();
   updateCounter();
   $("title").focus();
-}
-
-function renderIconsRow() {
-  $("iconsRow").innerHTML = ICONS.map(i =>
-    `<button type="button" class="icon-btn" title="${i.n}" data-char="${i.c}">${i.e}</button>`
-  ).join("");
 }
 
 function closeComposer() {
@@ -1039,32 +962,11 @@ $("saveBtn").onclick = () => {
   if (!title || !text) return;
   if (editingId) {
     const t = S.templates.find(x => x.id === editingId);
-    if (t) Object.assign(t, { title, text, category, type: currentType });
+    if (t) Object.assign(t, { title, text, category });
   } else {
-    S.templates.unshift({ id: "t" + Date.now(), title, text, category, type: currentType, pinned: false });
+    S.templates.unshift({ id: "t" + Date.now(), title, text, category, pinned: false });
   }
   saveLocal(); closeComposer(); render(); toast("Saved");
-};
-
-$("typeRow").onclick = e => {
-  const btn = e.target.closest(".type-btn");
-  if (!btn) return;
-  currentType = btn.dataset.type;
-  document.querySelectorAll(".type-btn").forEach(b => b.classList.toggle("on", b === btn));
-  updateCounter();
-};
-
-$("iconsRow").onclick = e => {
-  const btn = e.target.closest(".icon-btn");
-  if (!btn) return;
-  const ta = $("text");
-  const start = ta.selectionStart;
-  const end = ta.selectionEnd;
-  const char = btn.dataset.char;
-  ta.value = ta.value.slice(0, start) + char + ta.value.slice(end);
-  ta.selectionStart = ta.selectionEnd = start + char.length;
-  ta.focus();
-  updateCounter();
 };
 
 $("text").oninput = updateCounter;
