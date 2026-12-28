@@ -994,7 +994,7 @@ function voteHTML(t) {
   return `
   <div class="post ${t.pinned ? "pinned" : ""}" data-id="${t.id}">
     <div class="post-header">
-      <span class="post-cat">Alliance Vote</span>
+      <span class="post-cat">Vote</span>
       <span class="post-title">${multi}${esc(t.title)}</span>
       <button class="act" data-act="copytitle">Copy</button>
     </div>
@@ -1031,7 +1031,7 @@ function openComposer(edit = null) {
   editingId = edit ? edit.id : null;
   $("title").value = edit ? edit.title : "";
   $("text").value = edit ? edit.text : "";
-  const cats = S.categories.filter(c => c !== "Alliance Vote");
+  const cats = S.categories.filter(c => c !== "Vote");
   $("cat").innerHTML = cats.map(c => `<option>${c}</option>`).join("");
   const defaultCat = (currentCat !== "ALL" && cats.includes(currentCat)) ? currentCat : cats[0];
   $("cat").value = edit ? edit.category : defaultCat;
@@ -1135,8 +1135,8 @@ $("pickMessage").onclick = () => { $("typeModal").classList.remove("on"); openCo
 $("pickVote").onclick = () => { $("typeModal").classList.remove("on"); openVoteComposer(); };
 
 function openVoteComposer(edit = null) {
-  if (!S.categories.includes("Alliance Vote")) {
-    S.categories.push("Alliance Vote");
+  if (!S.categories.includes("Vote")) {
+    S.categories.push("Vote");
   }
   $("composer").hidden = true;
   $("voteTitle").value = edit ? edit.title : "";
@@ -1196,7 +1196,7 @@ $("voteSaveBtn").onclick = () => {
   const title = $("voteTitle").value.trim();
   const options = [...$("voteOptions").querySelectorAll(".vopt")].map(i => i.value.trim()).filter(Boolean);
   if (!title || options.length < 2) return;
-  if (!S.categories.includes("Alliance Vote")) S.categories.push("Alliance Vote");
+  if (!S.categories.includes("Vote")) S.categories.push("Vote");
   const editId = $("voteComposer").dataset.editId;
   if (editId) {
     const t = S.templates.find(x => x.id === editId);
@@ -1208,14 +1208,14 @@ $("voteSaveBtn").onclick = () => {
       title,
       options,
       multi: $("voteMulti").checked,
-      category: "Alliance Vote",
+      category: "Vote",
       pinned: false
     });
   }
   saveLocal();
   $("voteComposer").hidden = true;
   $("voteComposer").dataset.editId = "";
-  currentCat = "Alliance Vote";
+  currentCat = "Vote";
   sessionStorage.setItem("k983_cat", currentCat);
   render();
   toast("Vote saved");
