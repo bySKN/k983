@@ -746,7 +746,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">0c60b57</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">a95b10a</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -978,7 +978,8 @@ function postHTML(t) {
 function voteHTML(t) {
   const multi = t.multi ? "[Multi] " : "";
   const actions = role === "admin"
-    ? `<button class="act" data-act="del">Delete</button>`
+    ? `<button class="act" data-act="editvote">Edit</button>
+       <button class="act" data-act="del">Delete</button>`
     : "";
   const opts = (t.options || []).map((o, i) =>
     `<div style="display:flex;gap:6px;align-items:center;margin:4px 0">
@@ -1135,8 +1136,7 @@ function openVoteComposer(edit = null) {
   }
   $("composer").hidden = true;
   $("voteTitle").value = edit ? edit.title : "";
-  const tc = $("voteTitleCount");
-  if (tc) tc.textContent = (edit ? edit.title.length : 0) + "/100";
+  $("voteTitleCount").textContent = (edit ? edit.title.length : 0) + "/100";
   $("voteMulti").checked = edit ? edit.multi : false;
   renderVoteOptions(edit ? edit.options : ["", "", ""]);
   $("voteComposer").hidden = false;
@@ -1185,8 +1185,7 @@ $("addOptionBtn").onclick = () => {
 
 $("voteCancelBtn").onclick = () => { $("voteComposer").hidden = true; };
 $("voteTitle").oninput = () => {
-  const tc = $("voteTitleCount");
-  if (tc) tc.textContent = $("voteTitle").value.length + "/100";
+  $("voteTitleCount").textContent = $("voteTitle").value.length + "/100";
   updateVoteSave();
 };
 $("voteSaveBtn").onclick = () => {
@@ -1288,6 +1287,7 @@ $("feed").onclick = async e => {
   const act = btn.dataset.act;
   if (act === "copy") copyText(t.text);
   else if (act === "copytitle") copyText(t.title);
+  else if (act === "editvote") openVoteComposer(t);
   else if (act === "copyopt") copyText(btn.dataset.opt);
   else if (act === "pin") { t.pinned = !t.pinned; saveLocal(); render(); }
   else if (act === "edit") openComposer(t);
