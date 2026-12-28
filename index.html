@@ -746,7 +746,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">9bab85d</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">6529b26</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -1135,7 +1135,8 @@ function openVoteComposer(edit = null) {
   }
   $("composer").hidden = true;
   $("voteTitle").value = edit ? edit.title : "";
-  $("voteTitleCount").textContent = (edit ? edit.title.length : 0) + "/100";
+  const tc = $("voteTitleCount");
+  if (tc) tc.textContent = (edit ? edit.title.length : 0) + "/100";
   $("voteMulti").checked = edit ? edit.multi : false;
   renderVoteOptions(edit ? edit.options : ["", "", ""]);
   $("voteComposer").hidden = false;
@@ -1184,7 +1185,8 @@ $("addOptionBtn").onclick = () => {
 
 $("voteCancelBtn").onclick = () => { $("voteComposer").hidden = true; };
 $("voteTitle").oninput = () => {
-  $("voteTitleCount").textContent = $("voteTitle").value.length + "/100";
+  const tc = $("voteTitleCount");
+  if (tc) tc.textContent = $("voteTitle").value.length + "/100";
   updateVoteSave();
 };
 $("voteSaveBtn").onclick = () => {
