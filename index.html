@@ -727,13 +727,10 @@ input, textarea, select { font: inherit; color: var(--text); }
     </div>
 
     <div class="composer" id="voteComposer" hidden>
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
-        <input id="voteTitle" placeholder="Vote Title" maxlength="100" style="flex:1">
-        <span id="voteTitleCount" style="color:var(--muted);font-size:.75rem;white-space:nowrap">0/100</span>
-      </div>
+      <input id="voteTitle" placeholder="Vote Title" maxlength="100">
       <div id="voteOptions"></div>
-      <button type="button" class="btn ghost" id="addOptionBtn" style="width:100%;margin-bottom:12px">+ Add Option</button>
-      <label style="display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.85rem">
+      <button type="button" class="btn ghost" id="addOptionBtn" style="width:100%;margin-bottom:8px">+ Add Option</button>
+      <label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.85rem">
         <input type="checkbox" id="voteMulti" style="width:16px;height:16px;margin:0"> Multi-selection
       </label>
       <div class="composer-row">
@@ -749,7 +746,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">a1e85db</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">e4d52b9</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -1130,7 +1127,7 @@ $("logoutBtn").onclick = () => {
 
 $("newBtn").onclick = () => $("typeModal").classList.add("on");
 $("pickMessage").onclick = () => { $("typeModal").classList.remove("on"); openComposer(); };
-$("typeModal").onclick = e => { if (e.target === $("typeModal")) $("typeModal").classList.remove("on"); };
+$("pickVote").onclick = () => { $("typeModal").classList.remove("on"); openVoteComposer(); };
 
 function openVoteComposer(edit = null) {
   if (!S.categories.includes("Alliance Vote")) {
