@@ -119,12 +119,12 @@ input, textarea, select { font: inherit; color: var(--text); }
 #themeBtn.oled { color: #d4af37; }
 .search-box input {
   width: 100%;
-  padding: 8px 14px 8px 36px;
+  padding: 8px 36px 8px 36px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
   outline: none;
-  font-size: .9rem;
+  font-size: 16px;
   color: var(--text);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -134,16 +134,17 @@ input, textarea, select { font: inherit; color: var(--text); }
 .search-box input::placeholder { color: var(--muted); }
 .search-clear {
   position: absolute;
-  right: 28px;
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   cursor: pointer;
-  padding: 0 4px;
+  padding: 4px;
   line-height: 1;
+  z-index: 11;
 }
 .search-clear:hover { color: var(--text); }
 .menu-btn {
@@ -737,7 +738,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">3829b10</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">ca94e4b</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -970,10 +971,11 @@ function postHTML(t) {
 function voteHTML(t) {
   const multi = t.multi ? "[Multi] " : "";
   const actions = role === "admin"
-    ? `<button class="act" data-act="del">Delete</button>`
+    ? `<button class="act" data-act="editvote">Edit</button>
+       <button class="act" data-act="del">Delete</button>`
     : "";
   const opts = (t.options || []).map((o, i) =>
-    `<div style="display:flex;gap:6px;align-items:center;margin:4px 0">
+    `<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)">
       <span style="flex:1">${i + 1}. ${esc(o)}</span>
       <button class="act" data-act="copyopt" data-opt="${esc(o)}">Copy</button>
     </div>`
@@ -985,7 +987,7 @@ function voteHTML(t) {
       <span class="post-title">${multi}${esc(t.title)}</span>
       <button class="act" data-act="copytitle">Copy</button>
     </div>
-    <div class="post-text">${opts}</div>
+    <div style="margin:8px 0">${opts}</div>
     <div class="post-actions">${actions}</div>
   </div>`;
 }
@@ -1120,16 +1122,19 @@ $("logoutBtn").onclick = () => {
 $("newBtn").onclick = () => openComposer();
 $("voteBtn").onclick = openVoteComposer;
 
-function openVoteComposer() {
+function openVoteComposer(edit = null) {
   if (!S.categories.includes("Alliance Vote")) {
     S.categories.push("Alliance Vote");
   }
-  $("voteTitle").value = "";
-  $("voteMulti").checked = false;
-  renderVoteOptions(["", "", ""]);
-  $("voteComposer").hidden = false;
   $("composer").hidden = true;
+  $("voteTitle").value = edit ? edit.title : "";
+  $("voteTitleCount").textContent = (edit ? edit.title.length : 0) + "/100";
+  $("voteMulti").checked = edit ? edit.multi : false;
+  renderVoteOptions(edit ? edit.options : ["", "", ""]);
+  $("voteComposer").hidden = false;
+  $("voteComposer").dataset.editId = edit ? edit.id : "";
   $("voteTitle").focus();
+  updateVoteSave();
 }
 
 function renderVoteOptions(opts) {
@@ -1177,17 +1182,24 @@ $("voteSaveBtn").onclick = () => {
   const options = [...$("voteOptions").querySelectorAll(".vopt")].map(i => i.value.trim()).filter(Boolean);
   if (!title || options.length < 2) return;
   if (!S.categories.includes("Alliance Vote")) S.categories.push("Alliance Vote");
-  S.templates.unshift({
-    id: "v" + Date.now(),
-    type: "vote",
-    title,
-    options,
-    multi: $("voteMulti").checked,
-    category: "Alliance Vote",
-    pinned: false
-  });
+  const editId = $("voteComposer").dataset.editId;
+  if (editId) {
+    const t = S.templates.find(x => x.id === editId);
+    if (t) Object.assign(t, { title, options, multi: $("voteMulti").checked });
+  } else {
+    S.templates.unshift({
+      id: "v" + Date.now(),
+      type: "vote",
+      title,
+      options,
+      multi: $("voteMulti").checked,
+      category: "Alliance Vote",
+      pinned: false
+    });
+  }
   saveLocal();
   $("voteComposer").hidden = true;
+  $("voteComposer").dataset.editId = "";
   currentCat = "Alliance Vote";
   sessionStorage.setItem("k983_cat", currentCat);
   render();
@@ -1264,6 +1276,7 @@ $("feed").onclick = async e => {
   const act = btn.dataset.act;
   if (act === "copy") copyText(t.text);
   else if (act === "copytitle") copyText(t.title);
+  else if (act === "editvote") openVoteComposer(t);
   else if (act === "copyopt") copyText(btn.dataset.opt);
   else if (act === "pin") { t.pinned = !t.pinned; saveLocal(); render(); }
   else if (act === "edit") openComposer(t);
