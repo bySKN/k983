@@ -427,7 +427,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 .composer textarea { min-height: 80px; resize: vertical; }
 .vote-opt {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 6px;
   align-items: center;
 }
@@ -439,20 +439,10 @@ input, textarea, select { font: inherit; color: var(--text); }
   border-radius: var(--radius-sm);
   outline: none;
 }
-.vote-opt .cnt {
-  color: var(--muted);
-  font-size: .7rem;
-  white-space: nowrap;
-  min-width: 36px;
-  text-align: right;
-}
 .vote-opt .rm {
   padding: 4px 8px;
   color: var(--danger);
-  font-size: 1rem;
-  background: transparent;
-  border: none;
-  cursor: pointer;
+  font-size: .9rem;
 }
 .composer-row {
   display: flex;
@@ -728,14 +718,11 @@ input, textarea, select { font: inherit; color: var(--text); }
     </div>
 
     <div class="composer" id="voteComposer" hidden>
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
-        <input id="voteTitle" placeholder="Vote Title" maxlength="100" style="flex:1">
-        <span id="voteTitleCount" style="color:var(--muted);font-size:.75rem;white-space:nowrap">0/100</span>
-      </div>
+      <input id="voteTitle" placeholder="Vote Title" maxlength="100">
       <div id="voteOptions"></div>
-      <button type="button" class="btn ghost" id="addOptionBtn" style="width:100%;margin-bottom:12px">+ Add Option</button>
-      <label style="display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.85rem">
-        <input type="checkbox" id="voteMulti"> Multi-selection
+      <button type="button" class="btn ghost" id="addOptionBtn" style="width:100%;margin-bottom:8px">+ Add Option</button>
+      <label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.85rem">
+        <input type="checkbox" id="voteMulti" style="width:16px;height:16px;margin:0"> Multi-selection
       </label>
       <div class="composer-row">
         <span style="flex:1"></span>
@@ -750,7 +737,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">146298b</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">881167b</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -986,7 +973,7 @@ function voteHTML(t) {
     ? `<button class="act" data-act="del">Delete</button>`
     : "";
   const opts = (t.options || []).map((o, i) =>
-    `<div style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)">
+    `<div style="display:flex;gap:6px;align-items:center;margin:4px 0">
       <span style="flex:1">${i + 1}. ${esc(o)}</span>
       <button class="act" data-act="copyopt" data-opt="${esc(o)}">Copy</button>
     </div>`
@@ -998,7 +985,7 @@ function voteHTML(t) {
       <span class="post-title">${multi}${esc(t.title)}</span>
       <button class="act" data-act="copytitle">Copy</button>
     </div>
-    <div style="margin:8px 0">${opts}</div>
+    <div class="post-text">${opts}</div>
     <div class="post-actions">${actions}</div>
   </div>`;
 }
@@ -1027,10 +1014,13 @@ function toast(msg) {
 }
 
 function openComposer(edit = null) {
+  $("voteComposer").hidden = true;
   editingId = edit ? edit.id : null;
   $("title").value = edit ? edit.title : "";
   $("text").value = edit ? edit.text : "";
-  const defaultCat = (currentCat !== "ALL" && S.categories.includes(currentCat)) ? currentCat : S.categories[0];
+  const cats = S.categories.filter(c => c !== "Alliance Vote");
+  $("cat").innerHTML = cats.map(c => `<option>${c}</option>`).join("");
+  const defaultCat = (currentCat !== "ALL" && cats.includes(currentCat)) ? currentCat : cats[0];
   $("cat").value = edit ? edit.category : defaultCat;
   $("composer").hidden = false;
   updateCounter();
@@ -1181,10 +1171,7 @@ $("addOptionBtn").onclick = () => {
 };
 
 $("voteCancelBtn").onclick = () => { $("voteComposer").hidden = true; };
-$("voteTitle").oninput = () => {
-  $("voteTitleCount").textContent = $("voteTitle").value.length + "/100";
-  updateVoteSave();
-};
+$("voteTitle").oninput = updateVoteSave;
 $("voteSaveBtn").onclick = () => {
   const title = $("voteTitle").value.trim();
   const options = [...$("voteOptions").querySelectorAll(".vopt")].map(i => i.value.trim()).filter(Boolean);
