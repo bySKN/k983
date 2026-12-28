@@ -17,6 +17,20 @@
   ],
   "templates": [
     {
+      "id": "v1798495390831",
+      "type": "vote",
+      "title": "Vikings Thursday (19 UTC)",
+      "options": [
+        "Online, troops out",
+        "Offline, troops out",
+        "Unsure, troops out",
+        "Can't send all troops out"
+      ],
+      "multi": true,
+      "category": "Vote",
+      "pinned": false
+    },
+    {
       "id": "v1798494569477",
       "type": "vote",
       "title": "Vikings Tuesday (12 UTC)",
