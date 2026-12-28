@@ -119,12 +119,12 @@ input, textarea, select { font: inherit; color: var(--text); }
 #themeBtn.oled { color: #d4af37; }
 .search-box input {
   width: 100%;
-  padding: 8px 14px 8px 36px;
+  padding: 8px 36px 8px 36px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
   outline: none;
-  font-size: .9rem;
+  font-size: 16px;
   color: var(--text);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -134,16 +134,17 @@ input, textarea, select { font: inherit; color: var(--text); }
 .search-box input::placeholder { color: var(--muted); }
 .search-clear {
   position: absolute;
-  right: 28px;
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   cursor: pointer;
-  padding: 0 4px;
+  padding: 4px;
   line-height: 1;
+  z-index: 11;
 }
 .search-clear:hover { color: var(--text); }
 .menu-btn {
@@ -872,13 +873,7 @@ function visible() {
   const q = query.toLowerCase();
   return S.templates
     .filter(t => q || currentCat === "ALL" || t.category === currentCat)
-    .filter(t => {
-      if (!q) return true;
-      const title = (t.title || "").toLowerCase();
-      const text = (t.text || "").toLowerCase();
-      const opts = (t.options || []).join(" ").toLowerCase();
-      return title.includes(q) || text.includes(q) || opts.includes(q);
-    })
+    .filter(t => !q || t.title.toLowerCase().includes(q) || t.text.toLowerCase().includes(q))
     .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 }
 
