@@ -73,12 +73,13 @@ input, textarea, select { font: inherit; color: var(--text); }
 .header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
   padding: 12px 24px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 16px;
   width: 100%;
   box-sizing: border-box;
+  position: relative;
 }
 .header h1 {
   font-size: 1.4rem;
@@ -87,15 +88,19 @@ input, textarea, select { font: inherit; color: var(--text); }
   color: #fff;
   margin: 0;
   flex: none;
+  z-index: 1;
 }
 .search-box {
-  flex: 1;
-  display: flex;
-  justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 680px;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 .search-box input {
   width: 100%;
-  max-width: 420px;
   padding: 8px 14px 8px 36px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -611,7 +616,7 @@ input, textarea, select { font: inherit; color: var(--text); }
   <header class="header">
     <h1>K983</h1>
     <div class="search-box">
-      <input type="text" id="search" placeholder="Search" autocomplete="off">
+      <input type="text" id="search" placeholder="Search…" autocomplete="off">
     </div>
     <div class="header-right">
       <button class="menu-btn" id="menuBtn">•••</button>
@@ -1104,13 +1109,6 @@ $("search").oninput = () => {
   query = $("search").value.trim();
   render();
 };
-document.addEventListener("keydown", e => {
-  if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-    e.preventDefault();
-    $("search").focus();
-    $("search").select();
-  }
-});
 initAuth();
 </script>
 </body>
