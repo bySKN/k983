@@ -98,6 +98,8 @@ input, textarea, select { font: inherit; color: var(--text); }
   max-width: 680px;
   padding: 0 20px;
   box-sizing: border-box;
+  z-index: 10;
+  pointer-events: auto;
 }
 .search-box input {
   width: 100%;
@@ -661,7 +663,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">dee0d83</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">6705341</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -1109,6 +1111,13 @@ $("search").oninput = () => {
   query = $("search").value.trim();
   render();
 };
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+    e.preventDefault();
+    $("search").focus();
+    $("search").select();
+  }
+});
 initAuth();
 </script>
 </body>
