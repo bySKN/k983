@@ -991,8 +991,9 @@ function voteHTML(t) {
       <button class="act" data-act="copyopt" data-opt="${esc(o)}">Copy</button>
     </div>`
   ).join("");
+  const drag = role === "admin" ? 'draggable="true"' : "";
   return `
-  <div class="post ${t.pinned ? "pinned" : ""}" data-id="${t.id}">
+  <div class="post ${t.pinned ? "pinned" : ""}" data-id="${t.id}" ${drag}>
     <div class="post-header">
       <span class="post-cat">Vote</span>
       <span class="post-title">${multi}${esc(t.title)}</span>
