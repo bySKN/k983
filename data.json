@@ -1,6 +1,7 @@
 {
   "categories": [
     "Events",
+    "Alliance Vote",
     "Messages",
     "Schedule",
     "Reminders",
@@ -15,6 +16,20 @@
     "Alliance Mobilization"
   ],
   "templates": [
+    {
+      "id": "v1798494569477",
+      "type": "vote",
+      "title": "Vikings Tuesday (12 UTC)",
+      "options": [
+        "Online, troops out",
+        "Offline, troops out",
+        "Unsure, troops out",
+        "Can't send all troops out"
+      ],
+      "multi": true,
+      "category": "Alliance Vote",
+      "pinned": false
+    },
     {
       "id": "t1798487653603",
       "title": "Cesares Captains",
