@@ -1,5 +1,6 @@
 {
   "categories": [
+    "Events",
     "Reminders",
     "Bear Hunt",
     "Vikings",
@@ -12,6 +13,13 @@
     "Alliance Mobilization"
   ],
   "templates": [
+    {
+      "id": "t1798487653603",
+      "title": "Cesares Captains",
+      "text": "🔰  Cesares Captains  🔰 \n🔹Rewards are based on participation, NOT damage dealt.\n🔹Dealing 0% damage is enough to receive rewards!\n🔹Only send 1 attack with 1 troop and no heroes. \n🔹R5/R4 will tell you when to attack each captain with full strength",
+      "category": "Events",
+      "pinned": false
+    },
     {
       "id": "t1798295020005",
       "title": "Alliance Mobilization (Group Info)",
