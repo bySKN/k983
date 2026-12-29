@@ -134,21 +134,17 @@ input, textarea, select { font: inherit; color: var(--text); }
 .search-box input::placeholder { color: var(--muted); }
 .search-clear {
   position: absolute;
-  right: 28px;
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: #aaa;
-  font-size: 1.3rem;
-  font-weight: 500;
+  color: var(--muted);
+  font-size: 1.2rem;
   cursor: pointer;
-  padding: 4px 6px;
+  padding: 4px;
   line-height: 1;
   z-index: 11;
-}
-@media (max-width: 640px) {
-  .search-clear { right: 16px; }
 }
 .search-clear:hover { color: var(--text); }
 .menu-btn {
@@ -393,6 +389,10 @@ input, textarea, select { font: inherit; color: var(--text); }
     max-width: none;
     padding: 0;
     order: 1;
+  }
+  .search-clear {
+    right: 16px;
+    top: calc(50% + 2px);
   }
   .header-right {
     order: 0;
