@@ -134,15 +134,16 @@ input, textarea, select { font: inherit; color: var(--text); }
 .search-box input::placeholder { color: var(--muted); }
 .search-clear {
   position: absolute;
-  right: 10px;
+  right: 28px;
   top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: var(--muted);
-  font-size: 1.2rem;
+  color: #bbb;
+  font-size: 1.3rem;
+  font-weight: 500;
   cursor: pointer;
-  padding: 4px;
+  padding: 4px 6px;
   line-height: 1;
   z-index: 11;
 }
@@ -383,16 +384,17 @@ input, textarea, select { font: inherit; color: var(--text); }
     font-size: 1.2rem;
   }
   .search-box {
-    position: static;
+    position: relative;
     transform: none;
     width: 100%;
     max-width: none;
     padding: 0;
     order: 1;
+    left: auto;
   }
   .search-clear {
-    right: 16px;
-    top: calc(50% + 2px);
+    right: 12px;
+    top: 50%;
   }
   .header-right {
     order: 0;
@@ -752,7 +754,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:150;pointer-events:none">c36ef09</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#fff;font-weight:500;z-index:60;pointer-events:none">42cd948</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
