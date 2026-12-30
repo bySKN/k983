@@ -754,7 +754,7 @@ input, textarea, select { font: inherit; color: var(--text); }
 
 <div class="bottom-nav" id="tabs"></div>
 
-<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#d4af37;font-weight:500;z-index:150;pointer-events:none">e68bd37</div>
+<div style="position:fixed;bottom:6px;right:12px;font-size:.65rem;color:#d4af37;font-weight:500;z-index:150;pointer-events:none">2612300151</div>
 
 <div class="modal" id="catModal">
   <div class="dlg">
@@ -877,13 +877,7 @@ function visible() {
   const q = query.toLowerCase();
   return S.templates
     .filter(t => q || currentCat === "ALL" || t.category === currentCat)
-    .filter(t => {
-      if (!q) return true;
-      const title = (t.title || "").toLowerCase();
-      const text = (t.text || "").toLowerCase();
-      const opts = (t.options || []).join(" ").toLowerCase();
-      return title.includes(q) || text.includes(q) || opts.includes(q);
-    })
+    .filter(t => !q || t.title.toLowerCase().includes(q) || t.text.toLowerCase().includes(q))
     .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 }
 
