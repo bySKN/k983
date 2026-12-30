@@ -877,7 +877,13 @@ function visible() {
   const q = query.toLowerCase();
   return S.templates
     .filter(t => q || currentCat === "ALL" || t.category === currentCat)
-    .filter(t => !q || t.title.toLowerCase().includes(q) || t.text.toLowerCase().includes(q))
+    .filter(t => {
+      if (!q) return true;
+      const title = (t.title || "").toLowerCase();
+      const text = (t.text || "").toLowerCase();
+      const opts = (t.options || []).join(" ").toLowerCase();
+      return title.includes(q) || text.includes(q) || opts.includes(q);
+    })
     .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 }
 
